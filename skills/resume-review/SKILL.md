@@ -41,6 +41,7 @@ against this file's own location, not the working directory — the working
 directory is the candidate's project. Everything under `scripts/` is there to
 be executed, never read for its algorithm; everything under `references/` is
 there to be read.
+| Format | How |
 
 |---|---|
 | `.pdf` | The **Read** tool. It renders the page, so the layout can be judged as a recruiter sees it. Never shell out to a PDF-to-text tool here. |
