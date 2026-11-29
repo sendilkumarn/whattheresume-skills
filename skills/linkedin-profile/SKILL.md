@@ -72,7 +72,13 @@ definitions and screening read are about a resume:
 | **Evidence** | Does the experience prove the claim, with numbers and mechanisms, the way a resume must? Use the `resume-review` rubric's standard here. |
 | **Credibility** | Recommendations, endorsements on the skills that matter, a visible trail of real work, a complete history with no unexplained holes. |
 
-Then an overall score and grade from the same bands, and a one-line verdict.
+Then an overall score, its grade from those bands, and a one-line verdict.
+Calibrate to profiles, not resumes. An untouched default — title at company in
+the headline, an empty or third-person About, duties in the experience, no
+banner — is a C: nothing in it is wrong, and nothing in it makes a recruiter
+stop. Weight Discoverability hardest, because the other three only matter once
+the profile surfaces, and a profile that surfaces for the wrong terms scores
+below one that is plainer and findable.
 
 ## 3. Review field by field
 
