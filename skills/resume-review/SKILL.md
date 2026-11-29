@@ -4,7 +4,7 @@ description: Reviews a resume the way a hiring manager reads it — an overall g
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.1.0
+  version: 0.2.1
 ---
 
 # Review a resume
@@ -35,14 +35,13 @@ rather than guessing at the role.
 
 ## 2. Load the resume
 
-| Format | How |
 Paths below are relative to the directory holding this SKILL.md. Resolve them
 against this file's own location, not the working directory — the working
 directory is the candidate's project. Everything under `scripts/` is there to
 be executed, never read for its algorithm; everything under `references/` is
 there to be read.
-| Format | How |
 
+| Format | How |
 |---|---|
 | `.pdf` | The **Read** tool. It renders the page, so the layout can be judged as a recruiter sees it. Never shell out to a PDF-to-text tool here. |
 | `.docx` `.doc` `.odt` `.rtf` `.txt` `.md` | Run `python3 -I "<this skill's directory>/scripts/extract_resume.py" <resume>` — stdlib only, no install. Text on stdout, notes and hints on stderr. |

@@ -4,7 +4,7 @@ description: Writes the cover letter for one specific application, built only fr
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.1.0
+  version: 0.2.1
 ---
 
 # Write a cover letter
@@ -26,6 +26,10 @@ post most needs to see connected to it.
 | Who it is addressed to | no | A name beats "Dear Hiring Manager" when it is known |
 | Why they want this one, in their words | no, but ask once | The only thing neither document contains |
 | A writing sample | no | Ask only if they want it in their own voice |
+
+Paths below are relative to the directory holding this SKILL.md. Resolve them
+against this file's own location, not the working directory — the working
+directory is the candidate's project.
 
 Load the resume exactly as the `resume-review` skill does — PDF through the
 Read tool, other documents by running the extractor script that ships in this
