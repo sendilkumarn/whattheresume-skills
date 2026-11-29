@@ -88,8 +88,9 @@ So give structure and facts, not prose to recite:
 - `[Bracketed placeholders]` for everything only they know — the real number,
   the team size, what actually broke. Never fill one in with a guess, and never
   write an achievement they did not put on the page.
-- The **follow-up ladder**: the two or three questions that come after, so they
-  prepare for the probe rather than the opener.
+- The **follow-up ladder**: the two follow-ups that come after the opener, so
+  the answer they have ready is the third one — the three-deep rule in
+  `references/drill.md`, applied to this question.
 
 Three stories do most of the work in any behavioural round — the hardest thing
 they shipped, a failure they owned, a disagreement they handled. Map each onto
@@ -124,8 +125,10 @@ Run it as an interview, not a lecture:
 - One question at a time. Then stop and wait. Never ask the next question in
   the same message.
 - No coaching inside a question. Let the answer be bad.
-- Follow up on what they actually said, one or two levels deep, the way a real
-  interviewer does — especially on any number they just produced.
+- Follow up on what they actually said, three levels deep, the way a real
+  interviewer does: the same question in different words until the third
+  answer, which is the one `references/drill.md` says decides it. Especially on
+  any number they just produced.
 - Stay in role for the whole round. If they ask to stop, stop.
 - At the end, score it against `references/drill.md`: what landed, which probe
   broke the answer, the specific sentence to change, and whether this answer is

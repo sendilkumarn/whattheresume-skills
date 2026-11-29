@@ -119,7 +119,8 @@ place the question is legitimate and dodging it costs goodwill.
 
 - One question per message, then stop. Waiting is the whole exercise.
 - Stay in role. No encouragement mid-answer, no hints, no "great, and…".
-- Probe what they actually said, two levels, especially any number.
+- Probe what they actually said three levels deep — the same question in
+  different words, to the third answer — especially any number.
 - Five or six questions, then score it.
 - Score honestly, against the shape above: what landed, the exact probe where
   the answer broke, the one sentence to change, ready or not ready.
