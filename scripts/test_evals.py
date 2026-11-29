@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Offline tests for the behavior-evaluation harness; never calls a model."""
+from __future__ import annotations
+
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location('run_eval', Path(__file__).with_name('run_eval.py'))
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+
+
+class EvalRunnerChecks(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.output = Path(self.temp.name)
+        self.case = runner.cases('cover-letter')[2]  # Missing job: answer should be a question.
+
+    def stage(self, model='test/model'):
+        return runner.stage(self.case, model, self.output, 'claude')
+
+    def quiet_summary(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return runner.summarize(self.output)
+
+    def test_all_scenarios_and_fixtures_are_present(self):
+        cases = runner.cases()
+        self.assertEqual(len(cases), 13)
+        self.assertEqual(sum(len(c['expectations']) for c in cases), 62)
+        self.assertEqual(len({(c['skill'], c['id']) for c in cases}), 13)
+
+    def test_fixtures_cannot_escape_their_directory(self):
+        file = runner.SKILLS / 'cover-letter/evals/evals.json'
+        data = json.loads(file.read_text())
+        data['evals'][0]['files'] = ['../../../../LICENSE']
+        original = Path.read_text
+        def read(path, *args, **kwargs):
+            return json.dumps(data) if path == file else original(path, *args, **kwargs)
+        with mock.patch.object(Path, 'read_text', read):
+            with self.assertRaisesRegex(ValueError, 'out-of-tree'):
+                runner.cases('cover-letter')
+
+    def test_prompt_does_not_leak_grading_criteria(self):
+        directory = self.stage()
+        prompt = (directory / 'prompt.txt').read_text()
+        self.assertIn(self.case['prompt'], prompt)
+        self.assertNotIn(self.case['expected_output'], prompt)
+        for expectation in self.case['expectations']:
+            self.assertNotIn(expectation, prompt)
+        workspace = directory / 'workspace'
+        self.assertTrue((workspace / 'skills').is_symlink())
+        self.assertEqual((workspace / 'skills').resolve(), runner.SKILLS)
+        self.assertEqual((workspace / 'sample-resume.txt').read_bytes(), self.case['inputs'][0].read_bytes())
+        self.assertNotIn('Changing this repo', (workspace / 'AGENTS.md').read_text())
+
+    def test_no_overwrite_of_previous_run(self):
+        self.stage()
+        with self.assertRaisesRegex(ValueError, 'already exists'):
+            self.stage()
+
+    def test_model_names_cannot_escape_or_collide(self):
+        self.assertNotEqual(runner.model_slug('one/two'), runner.model_slug('one-two'))
+        self.assertNotIn('/', runner.model_slug('../../model'))
+        with self.assertRaises(ValueError):
+            runner.model_slug('..')
+
+    def test_successful_cli_does_not_pass_unreviewed_expectations(self):
+        directory = self.stage()
+        answer = json.dumps({'result': 'Please share the job post; the letter needs a specific application.'})
+        with mock.patch.object(runner, 'capture', return_value=(0, answer, '')):
+            result = runner.execute(directory, self.case, 10)
+        self.assertEqual(result['state'], 'pending_review')
+        self.assertTrue(all(e['status'] == 'pending' for e in result['expectations']))
+        self.assertEqual(self.quiet_summary(), 3)
+        self.assertTrue((directory / 'response.md').is_file())
+        self.assertEqual((directory / 'stdout.txt').read_text(), answer)
+
+    def test_json_errors_with_exit_zero_are_errors(self):
+        directory = self.stage()
+        answer = json.dumps({'is_error': True, 'result': 'Usage limit reached'})
+        with mock.patch.object(runner, 'capture', return_value=(0, answer, '')):
+            result = runner.execute(directory, self.case, 10)
+        self.assertEqual(result['state'], 'error')
+        self.assertEqual(result['runtime_error'], 'Usage limit reached')
+        self.assertEqual(self.quiet_summary(), 2)
+
+    def test_tool_denials_are_not_skill_failures(self):
+        text, error, _ = runner.response_from('claude', json.dumps({
+            'result': 'Could not read the resume.', 'permission_denials': [{'tool': 'Read'}]}))
+        self.assertEqual(text, '')
+        self.assertIn('host denied', error)
+
+    def test_malformed_json_and_missing_command_are_errors(self):
+        for capture in (mock.Mock(return_value=(0, 'bad JSON', '')),
+                        mock.Mock(side_effect=FileNotFoundError('missing executable'))):
+            with self.subTest(capture=capture):
+                directory = self.stage(str(id(capture)))
+                with mock.patch.object(runner, 'capture', capture):
+                    result = runner.execute(directory, self.case, 10)
+                self.assertEqual(result['state'], 'error')
+                self.assertTrue(result['runtime_error'])
+
+    def test_different_runner_response_shapes(self):
+        text, err, _ = runner.response_from('gemini', '{"response":"question?"}')
+        self.assertEqual((text, err), ('question?', None))
+        stdout = '\n'.join(json.dumps(d) for d in [
+            {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': 'question?'}},
+            {'type': 'turn.completed', 'usage': {}}])
+        self.assertEqual(runner.response_from('codex', stdout)[:2], ('question?', None))
+        self.assertIsNotNone(runner.response_from('codex', '{"type":"turn.failed"}')[1])
+
+    def test_failure_and_missing_evidence_cannot_be_reported_as_pass(self):
+        directory = self.stage()
+        data = json.loads((directory / 'result.json').read_text())
+        data['state'] = 'reviewed'
+        data['checks'] = [{'name': 'answer exists', 'passed': True}]
+        for expectation in data['expectations']:
+            expectation.update(status='pass', evidence='response.md: quoted request for the job post')
+        runner.save(directory, data)
+        self.assertEqual(self.quiet_summary(), 0)
+        data['expectations'][0]['status'] = 'fail'
+        runner.save(directory, data)
+        self.assertEqual(self.quiet_summary(), 1)
+        data['expectations'][0].update(status='pass', evidence='')
+        runner.save(directory, data)
+        with self.assertRaisesRegex(ValueError, 'needs evidence'):
+            self.quiet_summary()
+
+    def test_models_stop_after_runner_error_without_claiming_other_cases_ran(self):
+        with mock.patch.object(runner, 'capture', side_effect=FileNotFoundError('missing CLI')) as capture:
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = runner.main(['--runner', 'claude', '--model', 'one', '--model', 'two',
+                                    '--skill', 'cover-letter', '--output', str(self.output)])
+        self.assertEqual(code, 2)
+        self.assertEqual(capture.call_count, 2)
+        records = [json.loads(p.read_text()) for p in self.output.glob('*/*/result.json')]
+        self.assertEqual(sum(d['state'] == 'error' for d in records), 2)
+        self.assertEqual(sum(d['state'] == 'not_run' for d in records), 4)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
