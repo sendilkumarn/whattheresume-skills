@@ -47,10 +47,15 @@ humans, one narrow and specialist. Let them choose.
 - A face photo, head and shoulders, eyes visible, taken this decade. Profiles
   with no photo are skipped at a rate no copy can overcome.
 - No wedding crop, no sunglasses, no group shot, no avatar or logo for a person.
-- The banner is 1584 × 396. The default blue says the profile was never edited.
+- The banner is 1584 × 396 — LinkedIn's own recommended size, JPG or PNG under
+  8MB (https://www.linkedin.com/help/linkedin/answer/a568217). The default blue
+  says the profile was never edited.
   A plain colour, a workplace, or anything legible at thumbnail size beats it.
 
-## About — 2,600 characters, first ~2 lines visible
+## About
+
+**About 2,600 characters — observed, not published — and the first two lines or
+so are all that shows before "see more".**
 
 The first two lines are the whole game: everything after them sits behind "see
 more" and most readers never open it. Put the claim in those two lines.
@@ -76,7 +81,7 @@ Same evidence standard as a resume — outcome, mechanism, number — but writte
 for a human reading on a phone.
 
 - Current role: three to five bullets. Older roles: one or two.
-- 2,000 characters per role. Nobody needs them.
+- 2,000 characters per role, observed. Nobody needs them.
 - The company field must be the linked company page, not free text: it pulls in
   the logo and connects the profile to the company's employee graph, which is
   how people browse.
@@ -122,8 +127,12 @@ most profiles leave it empty.
 
 ## Custom URL
 
-`linkedin.com/in/firstname-lastname`. Free, takes ten seconds, and the default
-string of digits is the version that goes on a resume and in a signature.
+`linkedin.com/in/firstname-lastname`. Free, takes ten seconds. LinkedIn
+assigns one when the profile is created — the name with an alphanumeric suffix
+on the end — and it is the clean version that goes on a resume and in a
+signature. The custom part can be 3-100 characters, with no spaces, symbols or
+the word "LinkedIn"
+(https://www.linkedin.com/help/linkedin/answer/a542685).
 
 ## Recommendations
 
@@ -135,12 +144,15 @@ Give them a draft if they will take one. Most people will.
 
 ## Open to work
 
-- **Recruiters only** is the right setting for anyone employed. It is not
-  visible to the current employer's recruiters, but treat that as imperfect.
-- **The green #OpenToWork photo frame** is public. It raises inbound volume and
-  lowers the average quality of it, and some hiring managers read it as
-  desperation. For an unemployed candidate casting wide it is usually worth it;
-  for a senior or quiet search it is not. Say that plainly and let them choose.
+- **Recruiters only** is the right setting for anyone employed, with one thing
+  said plainly: LinkedIn says it takes steps to keep the signal from Recruiter
+  users at the current employer and that it cannot guarantee complete privacy
+  (https://www.linkedin.com/help/linkedin/answer/67405). It lowers the risk; it
+  does not remove it. Anyone whose job depends on not being seen looking should
+  decide on that basis.
+- **The green #OpenToWork photo frame** is public. It makes the search visible
+  to colleagues as well as recruiters. For a quiet search, explain that
+  visibility and let the candidate choose.
 
 ## Activity
 
