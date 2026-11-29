@@ -36,10 +36,13 @@ jobs:
           TMPHOME="$(mktemp -d)"
           trap 'rm -rf "$TMPHOME"' EXIT
 
-          HOME="$TMPHOME" gemini extensions validate "$GITHUB_WORKSPACE"
-          printf 'y\n' | HOME="$TMPHOME" gemini extensions install "$GITHUB_WORKSPACE" --consent --skip-settings
+          mkdir -p "$TMPHOME/.gemini"
+          python3 -I -c 'import json, sys; print(json.dumps({sys.argv[1]: "TRUST_FOLDER"}))' "$GITHUB_WORKSPACE" > "$TMPHOME/.gemini/trustedFolders.json"
 
-          LIST_OUT="$(HOME="$TMPHOME" gemini extensions list)"
+          HOME="$TMPHOME" gemini extensions validate "$GITHUB_WORKSPACE"
+          HOME="$TMPHOME" gemini extensions install "$GITHUB_WORKSPACE" --consent --skip-settings
+
+          LIST_OUT="$(HOME="$TMPHOME" gemini extensions list 2>&1)"
           echo "$LIST_OUT"
           for token in whattheresume GEMINI.md resume-review cover-letter interview-prep linkedin-profile; do
             echo "$LIST_OUT" | grep -q "$token" || { echo "Missing expected token in gemini extensions list: $token"; exit 1; }
@@ -114,7 +117,7 @@ jobs:
           HOME="$TMPHOME" claude plugin marketplace add "$GITHUB_WORKSPACE"
           HOME="$TMPHOME" claude plugin install whattheresume@whattheresume-skills
 
-          LIST_OUT="$(HOME="$TMPHOME" claude plugin list)"
+          LIST_OUT="$(HOME="$TMPHOME" claude plugin list 2>&1)"
           echo "$LIST_OUT"
           echo "$LIST_OUT" | grep -q "whattheresume"
 
