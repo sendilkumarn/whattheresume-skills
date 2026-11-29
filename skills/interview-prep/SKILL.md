@@ -25,8 +25,12 @@ goes, and what the candidate needs at hand before it lands.
 | The resume | yes | The question list is derived from it |
 | The job post | no | Shifts which claims get probed and adds the gap questions |
 | The stage | no, but ask | Recruiter screen, hiring manager, technical, panel, or final — they probe differently |
-| An existing `*-review.md` | no | A shortcut: its findings and interview risk are the probes, already found |
-| The company, if known | no | Only what the candidate tells you — do not research them |
+| An existing resume review | no | A shortcut: its findings and its interview-risk note are the probes, already found |
+| The company, if known | no | Only what the candidate tells you; nothing is looked up — see the network rule in Hard rules |
+
+Paths below are relative to the directory holding this SKILL.md. Resolve them
+against this file's own location, not the working directory — the working
+directory is the candidate's project.
 
 Load the resume as the `resume-review` skill does: PDF through the Read tool,
 other documents by running the extractor script that ships in this plugin:
