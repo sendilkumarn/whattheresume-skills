@@ -15,7 +15,7 @@ installed — `.agents/skills/`, `.claude/skills/`, `.github/skills/`,
 | `interview-prep` | An interview is coming up, or someone wants to practise, or asks what they will be asked |
 | `linkedin-profile` | A LinkedIn profile, headline or About section needs work, or more recruiter inbound |
 
-Where the harness supports slash commands: `/resume`, `/cover-letter`,
+Where the harness supports slash commands: `/resume-review`, `/cover-letter`,
 `/interview-prep`, `/linkedin`.
 
 ## Rules that hold across all four

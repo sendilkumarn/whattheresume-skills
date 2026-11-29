@@ -159,10 +159,9 @@ cross-section judgements the strategy section depends on.
 
 ## Release
 
-This checkout has no Git history and the advertised GitHub repository has not
-been published. Before enabling the remote install examples, create and publish
-that repository, then verify each documented remote installation. Local
-marketplace paths and `gemini extensions link` work for development now.
+After publishing or updating `sendilkumarn/whattheresume-skills`, verify each
+documented remote installation from a clean directory. Local marketplace paths
+and `gemini extensions link` work for local development.
 
 Behavior evaluations are separate from offline CI. See `EVALUATING.md` and
 `scripts/run_eval.py`; retain per-expectation evidence and never treat an

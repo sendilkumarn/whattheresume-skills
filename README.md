@@ -14,7 +14,7 @@ Python helpers work offline. A job-post URL you supply may be fetched.
 
 | Skill | What it does | Command |
 |---|---|---|
-| [`resume-review`](skills/resume-review/SKILL.md) | Grades the resume and quotes every weak line with a replacement. PDF, Word, ODT, RTF, text or pasted. Add a job post for the match score | `/resume` |
+| [`resume-review`](skills/resume-review/SKILL.md) | Grades the resume and quotes every weak line with a replacement. PDF, Word, ODT, RTF, text or pasted. Add a job post for the match score | `/resume-review` |
 | [`cover-letter`](skills/cover-letter/SKILL.md) | The letter for one application, built only from what the resume proves. Plus the 150-word email version | `/cover-letter` |
 | [`interview-prep`](skills/interview-prep/SKILL.md) | Every claim an interviewer will probe, honest framings for the gaps, answer skeletons from their own facts, and a live mock loop | `/interview-prep` |
 | [`linkedin-profile`](skills/linkedin-profile/SKILL.md) | The profile as a recruiter *searching* reads it, field by field, with paste-ready text at each field's limit | `/linkedin` |
@@ -25,27 +25,25 @@ inbound"* — because each skill's description carries its own triggers.
 
 ## Install
 
-This checkout is not yet a Git repository and the advertised GitHub repository
-has not been published. Use the local paths below now. Remote install commands
-are release instructions for after `sendilkumarn/whattheresume-skills` exists.
-
-**Claude Code** — add this checkout as the marketplace:
+**Claude Code** — add the marketplace, then install the plugin:
 
 ```text
-/plugin marketplace add /absolute/path/to/whattheresume-skills
+/plugin marketplace add sendilkumarn/whattheresume-skills
 /plugin install whattheresume@whattheresume-skills
 ```
 
-**Gemini CLI** — link a local checkout so its relative symlinks stay intact:
+**Gemini CLI** — install the extension directly from GitHub:
 
 ```bash
-gemini extensions link /absolute/path/to/whattheresume-skills
+gemini extensions install https://github.com/sendilkumarn/whattheresume-skills
 ```
+
+For local development, use `gemini extensions link /absolute/path/to/whattheresume-skills` so the relative symlinks stay intact.
 
 **Codex** — register the marketplace, then install its plugin:
 
 ```bash
-codex plugin marketplace add /absolute/path/to/whattheresume-skills
+codex plugin marketplace add https://github.com/sendilkumarn/whattheresume-skills
 codex plugin add whattheresume@whattheresume-skills
 ```
 
@@ -55,10 +53,12 @@ field. Cursor loads `skills/` and `commands/` from its own manifest.
 Antigravity discovers `skills/` and the generated `rules/AGENTS.md`; it does
 not load `commands/`.
 
-**GitHub Copilot, opencode, and other directory-scanning hosts** — keep a stable
-checkout and symlink its single skills tree into the path the host reads:
+**GitHub Copilot, opencode, and other directory-scanning hosts** — clone this
+repository to a stable location and symlink its single `skills/` tree into the
+path the host reads:
 
 ```bash
+git clone https://github.com/sendilkumarn/whattheresume-skills.git
 mkdir -p .github .opencode
 ln -s /absolute/path/to/whattheresume-skills/skills .github/skills
 ln -s /absolute/path/to/whattheresume-skills/skills .opencode/skills
@@ -72,8 +72,8 @@ and Codex's install can leave empty directories. Installed plugin copies are
 for their installing host; do not reuse them as a portable cross-harness tree.
 The repository checker deliberately still requires valid relative links.
 
-**Windsurf, Cline, Roo Code, Qwen Code and Crush** — use the generated file at
-its documented path, with access to the same skills tree:
+**Windsurf, Cline, Roo Code, Qwen Code and Crush** — copy the generated rules
+file for your host from a clone and link `skills/`:
 
 ```bash
 mkdir -p .windsurf/rules .clinerules .roo/rules
@@ -86,14 +86,8 @@ ln -s /absolute/path/to/whattheresume-skills/skills ./skills
 ```
 
 For a host that reads `AGENTS.md`, use `shared/skill-rules.md` as that context
-file and provide access to `skills/`. The root `AGENTS.md` in this checkout is
-for maintainers.
-
-After publication, the remote sources are
-`sendilkumarn/whattheresume-skills` for Claude Code,
-`https://github.com/sendilkumarn/whattheresume-skills` for
-`gemini extensions install`, and the same repository for
-`codex plugin marketplace add`, followed by the plugin install above.
+file and provide access to `skills/`. The root `AGENTS.md` in this repository
+is for maintainers.
 
 ## Harness support
 
@@ -132,8 +126,8 @@ is generated and checked with the rest.
 ## Use
 
 ```
-/resume ~/Documents/jordan-resume.pdf
-/resume ~/Documents/jordan-resume.docx ~/Documents/the-job.txt
+/resume-review ~/Documents/jordan-resume.pdf
+/resume-review ~/Documents/jordan-resume.docx ~/Documents/the-job.txt
 /cover-letter ~/Documents/jordan-resume.pdf ~/Documents/the-job.txt
 /interview-prep ~/Documents/jordan-resume.pdf --mock
 /linkedin ~/Downloads/Profile.pdf
