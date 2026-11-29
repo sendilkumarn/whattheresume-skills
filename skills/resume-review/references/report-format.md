@@ -1,5 +1,9 @@
 # The report
 
+1. [In the conversation](#in-the-conversation)
+2. [The file](#the-file)
+3. [Rules for the file](#rules-for-the-file)
+
 Two deliverables: a short summary in the conversation, and the full report as a
 markdown file they can work through.
 
@@ -79,6 +83,11 @@ candidate's own summary copied back.}
 
   {Why it works, one sentence.}
 
+- > {a quote that takes two lines on the page — first line}
+  > {its second line, the `>` indented to sit under the first}
+
+  {Why it works, one sentence.}
+
 ## The six-second screen
 
 **What a recruiter walks away believing.** {One or two sentences.}
@@ -133,6 +142,24 @@ candidate's own summary copied back.}
 
 - Every finding quotes the resume verbatim, in a blockquote, so the candidate
   can find the line by searching for it.
+- **The blockquote directly under a finding heading is the verbatim quote, and
+  it holds the quote and nothing else** — no ellipsis, no commentary, no
+  `*(note)*`. It is the text the rewrite pass substitutes on, so anything extra
+  in it breaks the substitution and the quote check. A quote that takes two
+  lines on the page is two `>` lines, still nothing else.
+- A note that belongs with a rewrite goes in its own chunk of the rewrite
+  blockquote, separated from the pasteable text by a bare `>` line, so the two
+  are never one run:
+
+  ```
+  > Infrastructure: AWS (ECS, RDS, S3), Docker, Jenkins
+  >
+  > *(delete the "Other" line entirely)*
+  ```
+
+- A strength quote is `- > line`, continued on indented `> ` lines where the
+  quote runs to more than one line of the page, then a blank line and the one
+  sentence on why it works.
 - Every finding has a rewrite. No exceptions, no "consider revising".
 - Findings run most severe first, not in page order.
 - No section invented to look thorough. No job-post section without a job post.
