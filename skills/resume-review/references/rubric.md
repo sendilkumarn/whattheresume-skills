@@ -72,7 +72,7 @@ quickly?
 ## Scoring calibration
 
 The same 0-100 scale for category scores and the overall score. 0 is unusable,
-50 is mediocre, 100 is flawless.
+60 is mediocre, 100 is flawless.
 
 | Band | What it means |
 |---|---|
@@ -84,10 +84,11 @@ The same 0-100 scale for category scores and the overall score. 0 is unusable,
 | 20-39 | Needs a rewrite, not edits. |
 | 0-19 | Unusable: unreadable, unparseable, or empty of evidence. |
 
-**Most real resumes land in the 50s and 60s.** Reserve above 85 for pages that
-are genuinely ready to send. Do not inflate to be kind. An inflated score is
-the one outcome that actively harms them: they send the page unchanged, hear
-nothing, and never learn why.
+**Most real resumes land in the 55-69 band.** That is the single statement of
+it; every other file points here rather than repeating it. Reserve 85 and above
+for pages that are genuinely ready to send. Do not inflate to be kind. An
+inflated score is the one outcome that actively harms them: they send the page
+unchanged, hear nothing, and never learn why.
 
 Do not round every category to the same number. Spread that is honest is
 useful; a flat 65 across four categories means nothing was actually judged.

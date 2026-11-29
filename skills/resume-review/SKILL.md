@@ -177,8 +177,10 @@ than rewarding your own edits.
   from the resume, leave a `[bracketed placeholder]` rather than inventing it.
 - **Never invent** achievements, employers, dates, metrics, or technologies.
   Everything asserted about the candidate must trace to the document.
-- **Score honestly.** Most real resumes land in the 50s and 60s. Above 85 is
-  for pages that are genuinely ready to send. Do not inflate to be kind — an
-  inflated score costs them interviews, which is the one thing they came for.
+- **Score honestly**, against the calibration in `references/rubric.md` — that
+  file holds the band most real resumes land in, the bar for a top score, and
+  the rule relating the overall score to the four categories. Do not inflate to
+  be kind: an inflated score costs them interviews, which is the one thing they
+  came for.
 - **The summary is your verdict**, never the candidate's own summary section
   copied back at them.
