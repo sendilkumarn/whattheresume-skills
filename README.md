@@ -6,8 +6,9 @@ an overall grade, four category scores, every weak line quoted verbatim with a
 paste-ready rewrite, the six-second screening read, and a match score against a
 specific job post.
 
-No API key, no server, no database. The agent *is* the model, so the review
-runs wherever the skills are installed, offline, for free.
+No separate API key, account, server or database. The agent runs the skills
+in your existing session; your host's normal model usage still applies. The
+Python helpers work offline. A job-post URL you supply may be fetched.
 
 ## The skills
 
@@ -24,53 +25,75 @@ inbound"* — because each skill's description carries its own triggers.
 
 ## Install
 
-**Claude Code**
+This checkout is not yet a Git repository and the advertised GitHub repository
+has not been published. Use the local paths below now. Remote install commands
+are release instructions for after `sendilkumarn/whattheresume-skills` exists.
 
-```bash
-/plugin marketplace add sendilkumarn/whattheresume-skills
-/plugin install whattheresume
+**Claude Code** — add this checkout as the marketplace:
+
+```text
+/plugin marketplace add /absolute/path/to/whattheresume-skills
+/plugin install whattheresume@whattheresume-skills
 ```
 
-**Gemini CLI**
+**Gemini CLI** — link a local checkout so its relative symlinks stay intact:
 
 ```bash
-gemini extensions install https://github.com/sendilkumarn/whattheresume-skills
+gemini extensions link /absolute/path/to/whattheresume-skills
 ```
 
-**GitHub Copilot, opencode, and anything else that scans for `SKILL.md`**
+**Codex** — register the marketplace, then install its plugin:
 
 ```bash
-git clone https://github.com/sendilkumarn/whattheresume-skills
-cp -r whattheresume-skills/skills/* ~/.copilot/skills/        # Copilot, personal
-cp -r whattheresume-skills/skills/* .github/skills/           # Copilot, one repo
-cp -r whattheresume-skills/skills/* ~/.config/opencode/skills/ # opencode, global
-cp -r whattheresume-skills/skills/* .opencode/skills/         # opencode, one project
-cp -r whattheresume-skills/skills/* ~/.claude/skills/         # Claude Code, all projects
+codex plugin marketplace add /absolute/path/to/whattheresume-skills
+codex plugin add whattheresume@whattheresume-skills
 ```
 
-**Cursor, Codex, Antigravity**
+Codex needs both `.agents/plugins/marketplace.json` and
+`.codex-plugin/plugin.json`. Its manifest loads `skills/`; it has no commands
+field. Cursor loads `skills/` and `commands/` from its own manifest.
+Antigravity discovers `skills/` and the generated `rules/AGENTS.md`; it does
+not load `commands/`.
 
-The manifest each one reads is already in the repo, pointing at the same
-`skills/` and `commands/`. Add this repo as a plugin source in whichever you
-use; the install flow moves between versions, so follow the host's current
-plugin docs rather than a command pasted here.
-
-**Windsurf, Cline, Roo Code, Qwen Code, Crush, and other rules-file agents**
-
-These load one markdown file rather than scanning for skills, so copy the rules
-file to the path yours reads and the skills alongside it:
+**GitHub Copilot, opencode, and other directory-scanning hosts** — keep a stable
+checkout and symlink its single skills tree into the path the host reads:
 
 ```bash
-cp whattheresume-skills/rules/using-whattheresume.md .windsurf/rules/   # Windsurf
-cp whattheresume-skills/rules/using-whattheresume.md .clinerules/       # Cline
-cp whattheresume-skills/rules/using-whattheresume.md .roo/rules/        # Roo Code
-cp whattheresume-skills/rules/using-whattheresume.md QWEN.md            # Qwen Code
-cp whattheresume-skills/rules/using-whattheresume.md CRUSH.md           # Crush
-cp -r whattheresume-skills/skills ./skills                              # the skills it points at
+mkdir -p .github .opencode
+ln -s /absolute/path/to/whattheresume-skills/skills .github/skills
+ln -s /absolute/path/to/whattheresume-skills/skills .opencode/skills
 ```
 
-For any harness not listed: if it reads `AGENTS.md`, the rules file's content
-works there too; if it scans a skills directory, copy `skills/` into it.
+Use an unused destination. The checkout already includes `.agents/skills`,
+`.github/skills`, `.claude/skills` and `.opencode/skills`, all pointing to the
+same `skills/`. This cross-harness wiring applies to a stable checkout:
+Gemini's install can rewrite these to absolute links into the source checkout,
+and Codex's install can leave empty directories. Installed plugin copies are
+for their installing host; do not reuse them as a portable cross-harness tree.
+The repository checker deliberately still requires valid relative links.
+
+**Windsurf, Cline, Roo Code, Qwen Code and Crush** — use the generated file at
+its documented path, with access to the same skills tree:
+
+```bash
+mkdir -p .windsurf/rules .clinerules .roo/rules
+cp /absolute/path/to/whattheresume-skills/.windsurf/rules/whattheresume.md .windsurf/rules/
+cp /absolute/path/to/whattheresume-skills/.clinerules/whattheresume.md .clinerules/
+cp /absolute/path/to/whattheresume-skills/.roo/rules/whattheresume.md .roo/rules/
+cp /absolute/path/to/whattheresume-skills/QWEN.md QWEN.md
+cp /absolute/path/to/whattheresume-skills/CRUSH.md CRUSH.md
+ln -s /absolute/path/to/whattheresume-skills/skills ./skills
+```
+
+For a host that reads `AGENTS.md`, use `shared/skill-rules.md` as that context
+file and provide access to `skills/`. The root `AGENTS.md` in this checkout is
+for maintainers.
+
+After publication, the remote sources are
+`sendilkumarn/whattheresume-skills` for Claude Code,
+`https://github.com/sendilkumarn/whattheresume-skills` for
+`gemini extensions install`, and the same repository for
+`codex plugin marketplace add`, followed by the plugin install above.
 
 ## Harness support
 
@@ -84,20 +107,20 @@ because harnesses differ in what they load, not in what they can do with it:
 | [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | skill dir | `.github/skills`, `.agents/skills`, `.claude/skills` |
 | [opencode](https://opencode.ai/docs/skills) | skill dir | `.opencode/skills`, `.claude/skills`, `.agents/skills` |
 | Cursor | manifest | `.cursor-plugin/plugin.json` |
-| Codex | manifest | `.codex-plugin/plugin.json` |
-| Antigravity | manifest | `.antigravity-plugin/plugin.json` |
+| Codex | marketplace + manifest | `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json` |
+| Antigravity | manifest + rules | `.antigravity-plugin/plugin.json`, `skills/`, `rules/AGENTS.md` |
 | Agent Plugins hosts | manifest + skill dir | `plugin.json`, `.agents/plugins/marketplace.json` |
 | [Qwen Code](https://qwenlm.github.io/qwen-code-docs/1.x/en/users/context-memory/) | rules file | `QWEN.md` |
 | [Crush](https://mintlify.com/charmbracelet/crush/guides/context-files) | rules file | `CRUSH.md` |
 | [Windsurf](https://docs.windsurf.com/) | rules file | `.windsurf/rules/whattheresume.md` |
 | [Cline](https://docs.cline.bot/customization/cline-rules) | rules file | `.clinerules/whattheresume.md` |
 | [Roo Code](https://docs.roocode.com/) | rules file | `.roo/rules/whattheresume.md` |
-| Amp, Zed, Jules, Aider, anything AGENTS.md | rules file | `AGENTS.md` → the rules file |
+| Other hosts that read AGENTS.md | rules file | Install `shared/skill-rules.md` as their `AGENTS.md` |
 
 The rules copies are generated from one source, so they cannot drift:
 
 ```bash
-python3 -I scripts/sync_rules.py            # regenerate after editing rules/using-whattheresume.md
+python3 -I scripts/sync_rules.py            # regenerate after editing shared/skill-rules.md
 python3 -I scripts/sync_rules.py --check    # CI: fail if any copy is stale
 ```
 
@@ -120,10 +143,13 @@ You get a short verdict in the terminal and the full report as a markdown file
 beside the resume. Ask for the rewrite pass and it applies the accepted
 rewrites into a new file, never over the original.
 
-Resumes are personal data, so the skills keep everything local: nothing is
-published, pasted or searched for unless you ask. That includes the company —
-no skill here will search for an employer, which is what turns a quiet job
-search into a logged one.
+Resumes are personal data. Reports are local files and can contain contact
+details. Nothing is published unless you explicitly ask; only the review or
+letter may then be published, with the contact block stripped. Candidate names,
+contact details and employers never go into web searches or fetched URLs.
+The sole fetch exception is a job-post URL you hand over; there is no other
+employer research. These are skill behaviour rules, not a claim that the host
+model runs locally.
 
 `examples/sample-resume-review.md` is a real run against
 `examples/sample-resume.txt` — the output format, made concrete.
@@ -139,16 +165,16 @@ The question comes up every time, so, for the record:
 | **Subagent** | A specialist with its own context window | A pass is big enough to deserve isolation — see the roadmap |
 | **MCP server** | A network boundary to live data or a remote API | The agent needs something it cannot compute: your Postgres, a billing check |
 
-A skill does the work; the plugin exists only to ship it. An MCP server would
-be the wrong tool here — none of this needs data the documents do not already
-contain, and a resume should not cross a network boundary to be read.
+A skill does the work; the plugin ships it. No MCP server is needed to
+process the supplied documents. The extraction and quote checks run locally.
 
 ## Layout
 
 ```
 skills/                           four skills, flat (loaders only look one level down)
 commands/                         *.md for Claude Code and Cursor, *.toml for Gemini CLI
-rules/using-whattheresume.md      the cross-skill rules — one source for every harness copy
+shared/skill-rules.md            the cross-skill rules — one source for every harness copy
+rules/AGENTS.md                   generated Antigravity rules
 assets/logo.svg
 plugin.json  gemini-extension.json
 .claude-plugin/ .cursor-plugin/ .codex-plugin/ .antigravity-plugin/ .agents/plugins/
@@ -174,9 +200,21 @@ Two scripts in `resume-review` do the things a model cannot:
 Both are standard-library Python, run with `-I`, and never touch the network.
 
 ```bash
+make check                                        # all available validators and regressions
 python3 -I scripts/check_plugin.py                  # manifests, skills, commands
 python3 -I skills/resume-review/scripts/check_quotes.py examples/sample-resume.txt report.md
 ```
+
+`make check` gates on the repository checker, generated rules, script and
+evaluation-harness regressions, and Antigravity and Gemini validators when installed. Missing
+external tools are reported as skips. Antigravity retains four expected
+warnings about root `AGENTS.md` and `GEMINI.md` (which serve other hosts),
+`commands/` serving other hosts, and its manifest taking precedence over
+`plugin.json`. Strict warning-free validation is therefore not a gate.
+
+[EVALUATING.md](EVALUATING.md) explains the 13 behavior scenarios, live runs
+on two models, and evidence-based grading. Offline CI runs the checks on macOS
+and Linux with Python 3.10 and 3.14; live model runs are a separate release check.
 
 [AGENTS.md](AGENTS.md) has the conventions for changing any of it, including
 the table that keeps the rubric in step with the app's

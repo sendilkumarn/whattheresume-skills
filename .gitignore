@@ -6,3 +6,6 @@ node_modules/
 /*-review.md
 /*-cover-letter.md
 /*-interview-prep.md
+/*-linkedin-profile.md
+/*-linkedin-profile-[0-9]*.md
+/eval-results/

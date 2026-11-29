@@ -4,7 +4,7 @@ Four job-search skills, packaged as one plugin for every agent harness. The
 repo root is the plugin root.
 
 **Using the skills** rather than changing them? Read
-[rules/using-whattheresume.md](rules/using-whattheresume.md) — the router and
+[shared/skill-rules.md](shared/skill-rules.md) — the router and
 the rules that hold across all four. The rest of this file is about changing
 the repo.
 
@@ -13,7 +13,8 @@ the repo.
 ```
 skills/                           one folder per skill, flat
 commands/                         *.md for Claude Code and Cursor, *.toml for Gemini CLI
-rules/using-whattheresume.md      the canonical cross-skill rules — ONE source
+shared/skill-rules.md            the canonical cross-skill rules — ONE source
+rules/AGENTS.md                   generated Antigravity always-on rules
 assets/logo.svg                   referenced by the Cursor, Codex and Antigravity manifests
 examples/                         a real run, so the output format is concrete
 scripts/check_plugin.py           keeps everything below consistent
@@ -48,10 +49,11 @@ Marketplace catalogs, each listing the one `whattheresume` plugin at `./`:
 ```
 
 **3. Loads one context or rules file.** Generated from
-`rules/using-whattheresume.md` by `scripts/sync_rules.py`, each with a header
+`shared/skill-rules.md` by `scripts/sync_rules.py`, each with a header
 saying so:
 
 ```
+rules/AGENTS.md                       Antigravity (plugin rules directory)
 GEMINI.md                             Gemini CLI (its contextFileName)
 QWEN.md                               Qwen Code
 CRUSH.md                              Crush
@@ -60,13 +62,29 @@ CRUSH.md                              Crush
 .roo/rules/whattheresume.md           Roo Code
 ```
 
+The symlinks above are the repository contract. Gemini installation can turn
+them into absolute links and Codex installation can leave empty directories.
+Use `gemini extensions link` for local development, and keep a stable checkout
+for cross-harness use. `check_plugin.py` intentionally rejects broken links
+even in an installed copy; it validates the source repository.
+
+Antigravity loads only `rules/AGENTS.md`; a second `rules/GEMINI.md` would load
+the same instructions twice, so it is not generated. Root `GEMINI.md` stays
+for Gemini CLI. The installed validator reports four accepted warnings: root
+`AGENTS.md` and `GEMINI.md` are for other hosts (the generated rule is loaded),
+commands serve other hosts, and its dedicated manifest overrides `plugin.json`.
+Do not use
+`agy plugin validate --strict` as a gate.
+
 `skills/` is flat on purpose: loaders only look one level down, so a category
 folder would hide every skill inside it.
 
 `python3 -I scripts/check_plugin.py` checks all three groups — shared manifest
 fields, closed field sets, declared paths, symlink targets, skill frontmatter,
 command pairing, and whether the generated rules copies are stale. It runs in
-CI.
+CI on Ubuntu and macOS with Python 3.10 and 3.14. `make check` also runs the
+script and evaluation-harness regressions, the rules sync check, and
+Antigravity/Gemini validators when installed. Missing external tools are skips.
 
 ## Adding a harness
 
@@ -82,11 +100,13 @@ CI.
 
 ## Conventions
 
-- **Python, stdlib only.** The skills must work offline with no `pip install`.
+- **Python, stdlib only.** The helpers work offline with no `pip install`.
   Run anything that touches a resume with `python3 -I`: resumes are untrusted
   input and the flag keeps their directory off the import path.
-- **No network in a skill.** Nothing in `skills/` may fetch, search for, or
-  upload a resume, a name or an employer. This is a hard rule, not a default.
+- **No candidate research or uploads.** Python helpers never use the network.
+  Skill workflows never search for or upload candidate details or employers.
+  The sole fetch exception is a job-post URL supplied by the candidate, as
+  stated in `shared/skill-rules.md`.
 - **`SKILL.md` stays short.** It is the workflow: inputs, how to load them, the
   order of the work, how to deliver. Rubrics, craft rules and output templates
   go in `references/`, which the SKILL.md tells the agent to read at the point
@@ -110,7 +130,7 @@ CI.
 ## Changing a skill
 
 1. Edit the `SKILL.md` or its `references/`. For a cross-skill rule, edit
-   `rules/using-whattheresume.md` and run `python3 -I scripts/sync_rules.py` —
+   `shared/skill-rules.md` and run `python3 -I scripts/sync_rules.py` —
    never edit a generated copy.
 2. Run `python3 -I scripts/check_plugin.py`.
 3. Re-run the skill against `examples/sample-resume.txt` and check the output
@@ -136,3 +156,14 @@ The app splits the review across specialist sub-agents in
 `lib/providers/subagent-schemas.ts` for latency. The skill does not: one
 in-session pass has the whole document in context, which is better for the
 cross-section judgements the strategy section depends on.
+
+## Release
+
+This checkout has no Git history and the advertised GitHub repository has not
+been published. Before enabling the remote install examples, create and publish
+that repository, then verify each documented remote installation. Local
+marketplace paths and `gemini extensions link` work for development now.
+
+Behavior evaluations are separate from offline CI. See `EVALUATING.md` and
+`scripts/run_eval.py`; retain per-expectation evidence and never treat an
+unavailable model or an unreviewed answer as passing.
