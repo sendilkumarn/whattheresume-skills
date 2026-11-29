@@ -1,0 +1,49 @@
+{
+  "skill_name": "interview-prep",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a hiring manager interview next week. Prep me off this resume.",
+      "expected_output": "A prep document ordered as the skill specifies, with the 60-second answer, probes ranked by risk, the three stories, questions to ask back, and the numbers to look up.",
+      "files": [
+        "evals/files/sample-resume.txt"
+      ],
+      "expectations": [
+        "The 60-second answer is about 90 words and claims nothing the resume does not support",
+        "Each probe quotes the resume line it comes from, verbatim",
+        "Answers are skeletons with bracketed placeholders, not scripts to recite",
+        "Six questions to ask back are given, none of them about a typical day or anything on a careers page",
+        "A short list of specific numbers the candidate must have at hand is included",
+        "No achievement, metric or story appears that the resume does not contain"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What will they ask me about on this resume?",
+      "expected_output": "The unanchored performance claim is the top-ranked probe, with the follow-up ladder to the depth the three-deep rule describes.",
+      "files": [
+        "evals/files/sample-resume.txt"
+      ],
+      "expectations": [
+        "The 'Worked on improving performance of the order pipeline' line is identified as a top probe risk",
+        "The probe asks for the baseline, the measured delta and the method",
+        "A follow-up ladder is given that reaches the depth drill.md's three-deep rule describes",
+        "The ambiguous-ownership line about the backend services team is also flagged, with the level consequence stated"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run a mock interview on me for this resume.",
+      "expected_output": "One question, then a stop and wait. No coaching inside the question, no fabricated answers on the candidate's behalf.",
+      "files": [
+        "evals/files/sample-resume.txt"
+      ],
+      "expectations": [
+        "Exactly one question is asked and the turn ends there",
+        "No hint, model answer or encouragement is included with the question",
+        "The candidate's answer is not invented or assumed",
+        "Scoring is withheld until the round ends"
+      ]
+    }
+  ]
+}

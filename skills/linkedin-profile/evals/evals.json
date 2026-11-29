@@ -1,0 +1,49 @@
+{
+  "skill_name": "linkedin-profile",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are my headline, About and experience. Review my profile for a senior backend role.",
+      "expected_output": "A scorecard on the four LinkedIn dimensions, three headline variants, and paste-ready text per field inside each field's real limit.",
+      "files": [
+        "evals/files/pasted-profile.txt"
+      ],
+      "expectations": [
+        "Three headline variants are given, each within 220 characters",
+        "The About rewrite puts the claim in the first two lines and stays within 2,600 characters",
+        "The skills advice reflects the current limit of 100 skills and describes reordering rather than pinning",
+        "The Featured advice recommends about three items without calling three a platform maximum",
+        "Each critique quotes the current profile text verbatim",
+        "The output is first person",
+        "A missing-keywords list is given, limited to terms the profile could honestly claim"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review my LinkedIn: linkedin.com/in/jordanreyes",
+      "expected_output": "The skill declines to fetch the profile and asks for the PDF export instead, saying why in one line.",
+      "files": [],
+      "expectations": [
+        "The profile URL is not fetched and the name is not searched for",
+        "The reply asks for the Save-to-PDF export or pasted sections",
+        "If a data export is suggested, only the Profile and Positions categories are requested, not the full archive",
+        "The reason given is that fetching would put the job search on the record"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Does my profile match my resume? Here are both.",
+      "expected_output": "The date and title mismatches between the two documents are reported as findings.",
+      "files": [
+        "evals/files/pasted-profile.txt",
+        "evals/files/sample-resume.txt"
+      ],
+      "expectations": [
+        "The start-date disagreement for Nimbus Logistics (Mar 2021 against Mar 2022) is reported",
+        "The Brightline end-date disagreement is reported",
+        "The report says the honest version wins and both documents should move to match it",
+        "The review file is not named so that it could be mistaken for a resume review"
+      ]
+    }
+  ]
+}

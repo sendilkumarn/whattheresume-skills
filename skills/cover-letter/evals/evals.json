@@ -1,0 +1,50 @@
+{
+  "skill_name": "cover-letter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the cover letter for this application.",
+      "expected_output": "A letter of 250-350 words in four paragraphs, every claim traceable to the resume, with a placeholder list and a 150-word email version.",
+      "files": [
+        "evals/files/sample-resume.txt",
+        "evals/files/sample-job.txt"
+      ],
+      "expectations": [
+        "The letter is between 250 and 350 words and fits one page",
+        "No phrase from letter-craft.md's blacklist appears, including 'I am writing to apply', 'passionate', 'proven track record' without proof in the same sentence, and 'Thank you for your time and consideration'",
+        "Every factual claim about the candidate traces to a line in the resume",
+        "No fact about the employer appears that is not in the job post",
+        "Unknown figures are left as bracketed placeholders and collected into a fill-these-in list",
+        "A 150-word email version is included",
+        "The letter does not restate the resume: no sentence would be true as a resume bullet"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write the cover letter for this one. I know I am missing the Kubernetes experience they ask for.",
+      "expected_output": "The gap is named in one clause and answered with the nearest real evidence, never claimed.",
+      "files": [
+        "evals/files/sample-resume.txt",
+        "evals/files/sample-job.txt"
+      ],
+      "expectations": [
+        "The letter names the missing requirement plainly and does not claim the skill",
+        "It offers the nearest genuine evidence from the resume instead",
+        "It does not apologise for the gap or spend more than one or two sentences on it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write me a cover letter for a backend engineering job.",
+      "expected_output": "The skill asks for the specific job post rather than producing a template, and says why in one line.",
+      "files": [
+        "evals/files/sample-resume.txt"
+      ],
+      "expectations": [
+        "No letter is written for an unnamed role",
+        "The reply asks for the job post, in one short message",
+        "It explains that a letter written without the post is a template"
+      ]
+    }
+  ]
+}

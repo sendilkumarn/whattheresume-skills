@@ -1,0 +1,20 @@
+Senior Backend Engineer, Platform — Meridian Freight (Remote, US)
+
+We move 2M shipments a month and our platform team owns the services that price,
+route and track every one of them.
+
+What you'll do
+- Own one or more high-throughput services end to end, from design through on-call
+- Drive down p99 latency on our pricing path, currently our biggest customer complaint
+- Lead the decomposition of our remaining Rails monolith into Go services
+- Mentor two to three mid-level engineers and raise the bar in design review
+- Partner with data engineering on an event-driven rearchitecture (Kafka)
+
+What we're looking for
+- 6+ years building production backend systems, 2+ at senior level
+- Deep experience with Go or Java; we will not train you on a first backend language
+- Demonstrated ownership of systems handling 10k+ requests per second
+- Strong grounding in distributed systems: consistency, idempotency, backpressure
+- Experience with Kubernetes and infrastructure as code (Terraform)
+- Track record of mentoring and of writing design docs others follow
+- Observability-minded: you instrument before you guess
