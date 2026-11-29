@@ -136,5 +136,9 @@ candidate's own summary copied back.}
 - Every finding has a rewrite. No exceptions, no "consider revising".
 - Findings run most severe first, not in page order.
 - No section invented to look thorough. No job-post section without a job post.
-- Keep the whole thing under about 1,200 words of prose. The quotes and
-  rewrites are the content; commentary around them is not.
+- **1,200 words of prose, maximum.** Prose is every word outside the
+  blockquotes, the tables and the headings: the verdict paragraph, the numbered
+  fixes, each **Problem.**, the sentences under "What's working", the screening
+  answers, the strategy. The quotes and rewrites are the content and do not
+  count; the commentary around them does, and it is the part that grows. Count
+  it before handing the file over.

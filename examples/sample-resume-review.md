@@ -179,5 +179,5 @@ Nothing on this page is false and nothing on it is evidence. Every bullet names 
 ---
 
 *Produced by the `resume-review` skill from `examples/sample-resume.txt`, the
-whattheresume app's deliberately-mediocre fixture. Every quote in this file is
+whattheresume app's deliberately-weak fixture. Every quote in this file is
 verbatim from that source — `check_quotes.py` passes 13/13.*
