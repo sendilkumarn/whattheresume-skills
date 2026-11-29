@@ -120,8 +120,9 @@ This is the search surface. Two rules:
   Drop "Microsoft Office", "Teamwork", "Communication": they match no search
   worth appearing in and they dilute the list.
 
-Endorsements matter only on the pinned three. A thousand endorsements for
-"Leadership" prove nothing; eight colleagues endorsing "Kubernetes" is signal.
+Endorsements matter at the top of the list and almost nowhere else. A thousand
+endorsements for "Leadership" prove nothing; eight colleagues endorsing
+"Kubernetes" is signal.
 
 ## Featured
 
@@ -168,8 +169,8 @@ Give them a draft if they will take one. Most people will.
 
 The profile is not just fields. A recruiter who lands on an empty activity feed
 sees an account; one who sees two substantive comments a month in their field
-sees a practitioner. One post or comment a week in the target domain is enough,
-and it beats any copy change on this page for inbound volume over months.
+sees a practitioner. One post or comment a week in the target domain is a
+practical starting point. Do not promise an increase in inbound messages.
 
 Not a growth-hacking tactic. Not reposting motivational threads.
 

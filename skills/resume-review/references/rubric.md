@@ -102,6 +102,11 @@ unchanged, hear nothing, and never learn why.
 Do not round every category to the same number. Spread that is honest is
 useful; a flat 65 across four categories means nothing was actually judged.
 
+**The overall score and the four categories.** The overall is a judgement, not
+an average — a resume can be worth less than the sum of four decent categories,
+or more. But it must sit within about ±10 of the mean of the four, and if it
+does not, the two-or-three-sentence verdict has to say why in plain terms.
+
 ## Grade bands
 
 | Score | Grade | Verdict |
@@ -111,11 +116,6 @@ useful; a flat 65 across four categories means nothing was actually judged.
 | 55-69 | C | Needs work |
 | 40-54 | D | Rework it |
 | 0-39 | F | Start over |
-**The overall score and the four categories.** The overall is a judgement, not
-an average — a resume can be worth less than the sum of four decent categories,
-or more. But it must sit within about ±10 of the mean of the four, and if it
-does not, the two-or-three-sentence verdict has to say why in plain terms.
-
 
 ## Finding severity
 

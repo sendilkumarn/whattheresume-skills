@@ -4,7 +4,7 @@ description: Reviews and rewrites a LinkedIn profile for the two audiences it ac
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.1.0
+  version: 0.2.1
 ---
 
 # Review a LinkedIn profile
@@ -50,7 +50,7 @@ Also ask, in the same message:
 | Input | Why it changes the review |
 |---|---|
 | The target role | Every keyword decision follows from it |
-| Open or quiet search | A quiet search rules out "Open to work" and a headline that announces availability |
+| Open or quiet search | A quiet search rules out a public availability announcement; explain the privacy limits before recommending recruiter-only visibility |
 | Their resume, if they have one | Profile and resume must not contradict each other on dates, titles or scope |
 
 ## 2. Score it on the right four things
@@ -69,7 +69,7 @@ definitions and screening read are about a resume:
 |---|---|
 | **Discoverability** | Would this profile appear in the searches a recruiter for the target role actually runs? Are the role's own terms present in the headline, the About, the job titles and the skills — the fields search weights most? |
 | **First impression** | Photo, banner, headline, current role, first two lines of About. What a stranger believes after four seconds. |
-| **Evidence** | Does the experience prove the claim, with numbers and mechanisms, the way a resume must? Use the `resume-review` rubric's standard here. |
+| **Evidence** | Does the experience prove the claim, with numbers and mechanisms, the way a resume must? Outcome, mechanism, number — the standard `references/fields.md` sets for Experience. |
 | **Credibility** | Recommendations, endorsements on the skills that matter, a visible trail of real work, a complete history with no unexplained holes. |
 
 Then an overall score, its grade from those bands, and a one-line verdict.
@@ -83,7 +83,8 @@ below one that is plainer and findable.
 ## 3. Review field by field
 
 Read `references/fields.md` before writing. It carries each field's job, its
-limit, and what fails. Work in this order — it is the order of leverage, not
+limits — marked as LinkedIn's published ones or as observed editor behaviour —
+and what fails. Work in this order — it is the order of leverage, not
 the order they appear on screen:
 
 1. **Headline** — the single highest-leverage field on LinkedIn. It follows
@@ -93,8 +94,8 @@ the order they appear on screen:
    lines matter more than the rest of the section combined.
 3. **Experience** — current role first, with the same evidence standard as a
    resume: outcome, mechanism, number.
-4. **Skills** — the search surface. The top three pinned are the ones humans
-   see; all of them feed search.
+4. **Skills** — the search surface. Order decides which ones a reader sees
+   before expanding the section; all of them feed search.
 5. **Photo, banner, custom URL, Featured** — cheap, fast, and usually ignored.
 6. **Recommendations, endorsements, activity** — the credibility layer.
 7. **Open to work, title alignment, headline/resume contradictions** — the
@@ -119,7 +120,7 @@ Structure the file so each block can be pasted into the field it names:
 - **Keywords you are missing** — the terms a recruiter for this role searches
   that the profile never uses. Only ones they can honestly claim, and say which
   field each belongs in.
-- **Delete these** — dead sections, stale skills, a 2015 volunteer entry,
+- **Delete these** — dead sections, stale skills, a decade-old volunteer entry,
   anything inflating a claim the experience does not support.
 
 In the conversation print the scorecard, the three headline variants, and the

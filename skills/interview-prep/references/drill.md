@@ -35,7 +35,7 @@ Every probe below is one of those four, asked about a line on the page.
 | A result with no mechanism | "What was the actual change?" | The specific technical or process change, in one sentence |
 | Team impact: "mentored juniors" | "What happened to the person you mentored?" | A name-free but specific outcome — promoted, shipped, stayed |
 | A short tenure | "Why did you leave after nine months?" | One honest clause, no blame, then what they took from it |
-| A gap | "What were you doing in 2024?" | One clause, plain, and what kept them current |
+| A gap | "What were you doing in the year between these two roles?" | One clause, plain, and what kept them current |
 
 The three-deep rule: a real interviewer asks the same question three times in
 different words. Prepare the third answer, not the first. If level three is

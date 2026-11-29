@@ -77,7 +77,7 @@ on what genuinely carries across. The reader's question is "can they do the
 job", never "are they excited".
 
 **Employment gap.** One clause, plain, no apology: "after a year out for
-family" / "following a layoff in the 2024 cuts". Then move on. A gap explained
+family" / "following a layoff in a round of cuts". Then move on. A gap explained
 in one clause is forgotten; a gap avoided is the only thing the reader
 remembers.
 
