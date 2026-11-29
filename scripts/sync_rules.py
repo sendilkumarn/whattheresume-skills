@@ -4,13 +4,20 @@
     python3 -I scripts/sync_rules.py            # write them
     python3 -I scripts/sync_rules.py --check    # fail if any is stale (CI)
 
-One source — rules/using-whattheresume.md — and a copy at each path a harness
-actually reads, because none of them agree on a filename. Generated copies
-carry a header saying so; edit the source and re-run.
+One source — shared/skill-rules.md — and a copy at each path a harness actually
+reads, because none of them agree on a filename. Generated copies carry a
+header saying so; edit the source and re-run.
+
+The source lives in shared/ and not in rules/ on purpose: `rules/` is a
+reserved directory in Antigravity, where every file is loaded as a rule and
+anything not named AGENTS.md or GEMINI.md needs a `trigger:` key in its
+frontmatter. A source file sitting there is a validation error. So rules/ holds
+exactly one generated copy, rules/AGENTS.md, which Antigravity loads as plain
+always-on markdown.
 
 Harnesses that load `skills/*/SKILL.md` natively (Claude Code, Gemini CLI,
-Cursor, Codex, Antigravity, Copilot, opencode) need none of this: they get the
-skills through a manifest or a symlinked skills directory.
+Cursor, Codex, Antigravity, Copilot, opencode) need none of this for the skills
+themselves: they get those through a manifest or a symlinked skills directory.
 """
 
 from __future__ import annotations
@@ -19,20 +26,21 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "rules" / "using-whattheresume.md"
+SOURCE = ROOT / "shared" / "skill-rules.md"
 
 # path -> the harness that reads it, verified against each project's own docs.
 TARGETS = {
     "GEMINI.md": "Gemini CLI (contextFileName in gemini-extension.json)",
     "QWEN.md": "Qwen Code (context.fileName default)",
     "CRUSH.md": "Crush (reads CRUSH.md, AGENTS.md, CLAUDE.md, GEMINI.md)",
+    "rules/AGENTS.md": "Antigravity (plugins load rules only from rules/)",
     ".windsurf/rules/whattheresume.md": "Windsurf (.windsurf/rules/*.md)",
     ".clinerules/whattheresume.md": "Cline (.clinerules/ or .cline/rules/)",
     ".roo/rules/whattheresume.md": "Roo Code (.roo/rules/, recursive)",
 }
 
 HEADER = (
-    "<!-- Generated from rules/using-whattheresume.md by scripts/sync_rules.py.\n"
+    "<!-- Generated from shared/skill-rules.md by scripts/sync_rules.py.\n"
     "     Read by: {who}.\n"
     "     Edit the source, not this copy, then run the script. -->\n\n"
 )
