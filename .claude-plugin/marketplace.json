@@ -8,7 +8,7 @@
     {
       "name": "whattheresume",
       "source": "./",
-      "description": "Resume skills: a graded critique with every weak line quoted verbatim and a paste-ready rewrite, a match score against a specific job post, the cover letter, interview prep, and a LinkedIn pass.",
+      "description": "Resume review that quotes every weak line with a paste-ready rewrite and scores it against a job post, plus the cover letter, interview prep and LinkedIn.",
       "author": {
         "name": "Sendil Kumar N",
         "url": "https://sendilkumarn.com"

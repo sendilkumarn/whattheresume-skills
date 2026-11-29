@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "whattheresume",
-  "version": "0.2.0",
-  "description": "Resume skills: a graded critique with every weak line quoted verbatim and a paste-ready rewrite, a match score against a specific job post, the cover letter, interview prep, and a LinkedIn pass.",
+  "version": "0.2.1",
+  "description": "Resume review that quotes every weak line with a paste-ready rewrite and scores it against a job post, plus the cover letter, interview prep and LinkedIn.",
   "author": {
     "name": "Sendil Kumar N",
     "url": "https://sendilkumarn.com"
