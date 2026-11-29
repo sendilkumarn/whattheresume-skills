@@ -27,13 +27,13 @@ Nothing on this page is false and nothing on it is evidence. Every bullet names 
 
 ## Findings
 
-### 1. Summary · critical
+### 1. Experience — Nimbus Logistics · critical
 
 > Hard-working and detail-oriented software engineer with a passion for technology and
 > a proven track record of success. Team player who thinks outside the box and is
 > responsible for delivering high-quality solutions in fast-paced environments.
 
-**Problem.** Three lines at the top of the page — the only part guaranteed to be read — that would fit any engineer alive. "Proven track record of success" with no proof beneath it reads as padding, and "thinks outside the box" dates the template.
+**Problem.** The one piece of senior-signalling work on the page, and "worked on improving" claims neither the work nor the outcome: a reader cannot tell whether latency moved 2% or 20x. Unclaimed, it leaves no evidence anywhere of the level this resume is aiming at, which is what makes it critical rather than weak.
 
 **Rewrite.**
 > Backend engineer, 4 years on Node.js order and logistics systems at [Nimbus scale — e.g. 2M orders/month]. Owned the order pipeline through a legacy-to-AWS migration and the performance work that followed.
@@ -47,7 +47,7 @@ Nothing on this page is false and nothing on it is evidence. Every bullet names 
 **Rewrite.**
 > - Cut order-pipeline p99 latency from [X]s to [Y]ms by [the actual change — batching, indexing, caching, queue rework], holding through [N]x peak-season volume
 
-### 3. Experience — Nimbus Logistics · critical
+### 3. Summary · important
 
 > - Responsible for the backend services team's API development using Node.js
 
