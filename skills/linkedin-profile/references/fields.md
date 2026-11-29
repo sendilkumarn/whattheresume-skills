@@ -3,7 +3,23 @@
 Limits are LinkedIn's as published and they do change. If a field rejects the
 text, trim to what it accepts.
 
-## Headline — 220 characters
+Two kinds of number appear below, and they are not equally solid.
+
+**Published limits** are LinkedIn's own, from its help pages, and each one
+below carries the page that states it: 100 skills, a custom URL of 3-100
+characters, a recommended banner of 1584 × 396, and no limit at all on
+Featured items.
+
+**Observed editor limits** are what the field accepts in practice — 220
+characters for the headline, 2,600 for About, 2,000 per role. LinkedIn's help
+pages for the headline and About state no character limit, so these three come
+from secondary sources. Treat them as a target rather than a rule.
+
+Either kind can change. If a field rejects the text, trim to what it accepts.
+
+## Headline
+
+**About 220 characters — an observed editor limit, not a published one.**
 
 The highest-leverage text on the profile. It travels with the name into search
 results, comments, invitations, group lists and every message. It is also
@@ -72,12 +88,18 @@ for a human reading on a phone.
 - Skills can be attached per role. Attach the ones that role actually proves —
   it is one of the few structured signals LinkedIn gives search.
 
-## Skills — up to 50, top 3 pinned
+## Skills
+
+**Up to 100 skills — LinkedIn's published limit**
+(https://www.linkedin.com/help/linkedin/answer/35265).
 
 This is the search surface. Two rules:
 
-- **Pin the three that match the target role**, because those are the ones
-  humans see and the ones endorsements concentrate on.
+- **Put the three that match the target role at the top of the list.** The
+  control LinkedIn documents is *More ▸ Reorder*, then drag the
+  sort icon beside a skill, or press and hold it on mobile. Order is what
+  decides which skills a reader sees before expanding the section, and the ones
+  at the top are where endorsements concentrate.
 - **Fill the list with the terms recruiters actually search** — tools,
   platforms, methods, domains — and nothing they cannot defend in an interview.
   Drop "Microsoft Office", "Teamwork", "Communication": they match no search

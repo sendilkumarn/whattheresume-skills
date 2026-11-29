@@ -55,9 +55,15 @@ Also ask, in the same message:
 
 ## 2. Score it on the right four things
 
-The resume rubric does not transfer whole. Score these, 0-100 each, using the
-calibration and grade bands in `../resume-review/references/rubric.md` (it
-ships in this plugin):
+Paths below are relative to the directory holding this SKILL.md. Resolve them
+against this file's own location, not the working directory — the working
+directory is the candidate's project.
+
+The resume rubric does not transfer. Score these four, 0-100 each. For the
+letter grade, read the grade-band table in
+`<this skill's directory>/../resume-review/references/rubric.md` and use that
+table only (it ships in this plugin). Its calibration, categories, severity
+definitions and screening read are about a resume:
 
 | | What it measures |
 |---|---|
