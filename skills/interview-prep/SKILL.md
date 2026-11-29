@@ -29,11 +29,16 @@ goes, and what the candidate needs at hand before it lands.
 | The company, if known | no | Only what the candidate tells you — do not research them |
 
 Load the resume as the `resume-review` skill does: PDF through the Read tool,
-other documents through
-`python3 -I ../resume-review/scripts/extract_resume.py <path>` (it ships in
-this plugin). If a review file already sits beside the resume, read it first —
-its `interviewRisk` and its critical findings are the highest-value questions
-and the work is already done.
+other documents by running the extractor script that ships in this plugin:
+
+    python3 -I "<this skill's directory>/../resume-review/scripts/extract_resume.py" <resume>
+
+If a resume review sits beside the resume, read it first. It is the file the
+`resume-review` skill writes as `<resume-name>-review.md`, named after the
+resume itself — match that name, not a bare `*-review.md`, which also catches
+the LinkedIn review. Inside it, the `**Interview risk.**` line under
+`## Strategy` and the `critical` findings are the highest-value questions and
+the work is already done.
 
 Ask for the stage in one line if it was not given, then proceed. Default to the
 hiring-manager interview, which probes the widest.

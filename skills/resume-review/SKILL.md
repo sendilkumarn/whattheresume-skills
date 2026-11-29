@@ -35,9 +35,15 @@ them to paste it rather than guessing at the role.
 ## 2. Load the resume
 
 | Format | How |
+Paths below are relative to the directory holding this SKILL.md. Resolve them
+against this file's own location, not the working directory — the working
+directory is the candidate's project. Everything under `scripts/` is there to
+be executed, never read for its algorithm; everything under `references/` is
+there to be read.
+
 |---|---|
 | `.pdf` | The **Read** tool. It renders the page, so the layout can be judged as a recruiter sees it. Never shell out to a PDF-to-text tool here. |
-| `.docx` `.doc` `.odt` `.rtf` `.txt` `.md` | `python3 -I scripts/extract_resume.py <path>` — stdlib only, no install. Text on stdout, structure notes on stderr. |
+| `.docx` `.doc` `.odt` `.rtf` `.txt` `.md` | Run `python3 -I "<this skill's directory>/scripts/extract_resume.py" <resume>` — stdlib only, no install. Text on stdout, notes and hints on stderr. |
 | Pasted text | Use it as given. |
 | `.pages`, a scan, an image-only PDF | Say what to export instead (Pages → PDF). An image-only resume is itself the first finding: a screener reads nothing. |
 
@@ -102,11 +108,14 @@ priority fixes. The detail lives in the file, where they can work through it.
 Before handing it over, check your own quotes against the source:
 
 ```bash
-# a document: pipe the extraction straight in, so no copy of the resume is left on disk
-python3 -I scripts/extract_resume.py resume.docx | python3 -I scripts/check_quotes.py - resume-review.md
+set -o pipefail
+
+# a document: pipe the extraction straight in, which saves writing a temp file
+python3 -I "<this skill's directory>/scripts/extract_resume.py" resume.docx \
+  | python3 -I "<this skill's directory>/scripts/check_quotes.py" - resume-review.md
 
 # already text
-python3 -I scripts/check_quotes.py resume.txt resume-review.md
+python3 -I "<this skill's directory>/scripts/check_quotes.py" resume.txt resume-review.md
 ```
 
 It exits non-zero on any quote that is not in the resume and shows the nearest

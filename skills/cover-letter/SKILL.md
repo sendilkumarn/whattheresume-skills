@@ -28,10 +28,14 @@ post most needs to see connected to it.
 | A writing sample | no | Ask only if they want it in their own voice |
 
 Load the resume exactly as the `resume-review` skill does — PDF through the
-Read tool, other documents through
-`python3 -I ../resume-review/scripts/extract_resume.py <path>` (it ships in
-this plugin). Fetch the post if given a URL; ask them to paste it if the fetch
-fails.
+Read tool, other documents by running the extractor script that ships in this
+plugin:
+
+    python3 -I "<this skill's directory>/../resume-review/scripts/extract_resume.py" <resume>
+
+Fetch the post if given a URL — that is the one network call this skill makes,
+and the only one the network rule in step 3 allows. Ask them to paste it if the
+fetch fails.
 
 Ask once, in one message, for whatever is missing and genuinely changes the
 letter — usually just "anything specific drawing you to this one?" Then write.
