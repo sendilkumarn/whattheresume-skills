@@ -110,9 +110,15 @@ Endorsements matter only on the pinned three. A thousand endorsements for
 
 ## Featured
 
-Three items, maximum. A repo, a talk, a post that did well, a piece of writing,
-a portfolio. It is the only place on a profile where work can be seen rather
-than described, and most profiles leave it empty.
+**No maximum.** LinkedIn's FAQ says an unlimited number of items can be added
+and that 400 are displayed
+(https://www.linkedin.com/help/linkedin/answer/a552452), so never tell them to
+cut to a cap that does not exist.
+
+Show three anyway: a repo, a talk, a post that did well, a piece of writing, a
+portfolio. Three chosen items read as curation and ten read as a dump. It is
+the only place on a profile where work can be seen rather than described, and
+most profiles leave it empty.
 
 ## Custom URL
 
