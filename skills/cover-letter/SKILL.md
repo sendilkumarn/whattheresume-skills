@@ -4,7 +4,7 @@ description: Writes the cover letter for one specific application, built only fr
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.2.1
+  version: 0.0.1
 ---
 
 # Write a cover letter

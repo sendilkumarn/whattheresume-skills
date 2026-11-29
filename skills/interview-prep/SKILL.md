@@ -4,7 +4,7 @@ description: Prepares for the interview this specific resume will produce — ev
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.2.1
+  version: 0.0.1
 ---
 
 # Prepare the interview

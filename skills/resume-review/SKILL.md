@@ -4,7 +4,7 @@ description: Reviews a resume the way a hiring manager reads it — an overall g
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.2.1
+  version: 0.0.1
 ---
 
 # Review a resume

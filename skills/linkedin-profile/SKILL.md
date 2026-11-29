@@ -4,7 +4,7 @@ description: Reviews and rewrites a LinkedIn profile for the two audiences it ac
 license: MIT
 metadata:
   author: whattheresume
-  version: 0.2.1
+  version: 0.0.1
 ---
 
 # Review a LinkedIn profile
