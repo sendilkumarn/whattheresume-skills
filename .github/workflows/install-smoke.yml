@@ -1,0 +1,168 @@
+name: Fresh install smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gemini-cli:
+    name: Gemini CLI fresh install
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Gemini CLI
+        run: npm install -g @google/gemini-cli
+      - name: Validate and fresh-install extension
+        run: |
+          set -euo pipefail
+          TMPHOME="$(mktemp -d)"
+          trap 'rm -rf "$TMPHOME"' EXIT
+
+          HOME="$TMPHOME" gemini extensions validate "$GITHUB_WORKSPACE"
+          printf 'y\n' | HOME="$TMPHOME" gemini extensions install "$GITHUB_WORKSPACE" --consent --skip-settings
+
+          LIST_OUT="$(HOME="$TMPHOME" gemini extensions list)"
+          echo "$LIST_OUT"
+          for token in whattheresume GEMINI.md resume-review cover-letter interview-prep linkedin-profile; do
+            echo "$LIST_OUT" | grep -q "$token" || { echo "Missing expected token in gemini extensions list: $token"; exit 1; }
+          done
+
+          EXT_DIR="$TMPHOME/.gemini/extensions/whattheresume"
+          for cmd in resume-review cover-letter interview-prep linkedin; do
+            test -f "$EXT_DIR/commands/$cmd.toml"
+          done
+
+          python3 -I "$EXT_DIR/skills/resume-review/scripts/extract_resume.py" examples/sample-resume.txt > /dev/null
+          python3 -I "$EXT_DIR/skills/resume-review/scripts/check_quotes.py" examples/sample-resume.txt examples/sample-resume-review.md
+
+  codex-cli:
+    name: Codex CLI fresh install
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Codex CLI
+        run: npm install -g @openai/codex
+      - name: Fresh-install plugin from marketplace
+        run: |
+          set -euo pipefail
+          TMPHOME="$(mktemp -d)"
+          trap 'rm -rf "$TMPHOME"' EXIT
+
+          HOME="$TMPHOME" codex plugin marketplace add "$GITHUB_WORKSPACE" --json
+          INSTALL_JSON="$(HOME="$TMPHOME" codex plugin add whattheresume@whattheresume-skills --json)"
+          echo "$INSTALL_JSON"
+
+          LIST_JSON="$(HOME="$TMPHOME" codex plugin list --json)"
+          echo "$LIST_JSON"
+
+          INSTALLED_PATH="$(python3 -I -c 'import json, sys; data = json.loads(sys.argv[1]); installed = [p for p in data.get("installed", []) if p.get("pluginId") == "whattheresume@whattheresume-skills" and p.get("enabled")]; assert len(installed) == 1, data; print(json.loads(sys.argv[2])["installedPath"])' "$LIST_JSON" "$INSTALL_JSON")"
+
+          for skill in resume-review cover-letter interview-prep linkedin-profile; do
+            test -f "$INSTALLED_PATH/skills/$skill/SKILL.md"
+          done
+
+          python3 -I "$INSTALLED_PATH/skills/resume-review/scripts/extract_resume.py" examples/sample-resume.txt > /dev/null
+          python3 -I "$INSTALLED_PATH/skills/resume-review/scripts/check_quotes.py" examples/sample-resume.txt examples/sample-resume-review.md
+
+  claude-code:
+    name: Claude Code fresh install
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Validate and fresh-install plugin
+        run: |
+          set -euo pipefail
+          TMPHOME="$(mktemp -d)"
+          trap 'rm -rf "$TMPHOME"' EXIT
+
+          HOME="$TMPHOME" claude plugin validate "$GITHUB_WORKSPACE"
+          HOME="$TMPHOME" claude plugin marketplace add "$GITHUB_WORKSPACE"
+          HOME="$TMPHOME" claude plugin install whattheresume@whattheresume-skills
+
+          LIST_OUT="$(HOME="$TMPHOME" claude plugin list)"
+          echo "$LIST_OUT"
+          echo "$LIST_OUT" | grep -q "whattheresume"
+
+  directory-and-rules:
+    name: Directory & rules hosts (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Verify symlink & rules-copy install from clean project dir
+        run: |
+          set -euo pipefail
+          PROJ="$(mktemp -d)"
+          trap 'rm -rf "$PROJ"' EXIT
+
+          mkdir -p "$PROJ/.github" "$PROJ/.opencode" "$PROJ/.windsurf/rules" "$PROJ/.clinerules" "$PROJ/.roo/rules"
+          ln -s "$GITHUB_WORKSPACE/skills" "$PROJ/.github/skills"
+          ln -s "$GITHUB_WORKSPACE/skills" "$PROJ/.opencode/skills"
+          ln -s "$GITHUB_WORKSPACE/skills" "$PROJ/skills"
+          cp "$GITHUB_WORKSPACE/.windsurf/rules/whattheresume.md" "$PROJ/.windsurf/rules/"
+          cp "$GITHUB_WORKSPACE/.clinerules/whattheresume.md" "$PROJ/.clinerules/"
+          cp "$GITHUB_WORKSPACE/.roo/rules/whattheresume.md" "$PROJ/.roo/rules/"
+          cp "$GITHUB_WORKSPACE/QWEN.md" "$PROJ/QWEN.md"
+          cp "$GITHUB_WORKSPACE/CRUSH.md" "$PROJ/CRUSH.md"
+
+          for dir in "$PROJ/.github/skills" "$PROJ/.opencode/skills" "$PROJ/skills"; do
+            for skill in resume-review cover-letter interview-prep linkedin-profile; do
+              test -f "$dir/$skill/SKILL.md"
+            done
+          done
+
+          for rule in \
+            "$PROJ/.windsurf/rules/whattheresume.md" \
+            "$PROJ/.clinerules/whattheresume.md" \
+            "$PROJ/.roo/rules/whattheresume.md" \
+            "$PROJ/QWEN.md" \
+            "$PROJ/CRUSH.md"; do
+            grep -q "/resume-review" "$rule"
+          done
+
+          python3 -I "$PROJ/.github/skills/resume-review/scripts/extract_resume.py" "$GITHUB_WORKSPACE/examples/sample-resume.txt" > /dev/null
+          python3 -I "$PROJ/.github/skills/resume-review/scripts/check_quotes.py" "$GITHUB_WORKSPACE/examples/sample-resume.txt" "$GITHUB_WORKSPACE/examples/sample-resume-review.md"
