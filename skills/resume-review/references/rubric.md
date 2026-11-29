@@ -134,9 +134,12 @@ what breaks it — never "may have ATS issues":
 - Dates in a format with no year, or no dates at all.
 - A file format the system rejects: legacy `.doc`, `.pages`, a scan.
 
-The structure notes from `extract_resume.py` are evidence for this section —
-use them verbatim where they apply. Say `passesAts: true` only when nothing
-structural is at risk.
+The user-facing `notes` from `extract_resume.py` are evidence for this section —
+carry the ones that apply into it, in the script's own words. The `hints` it
+prints alongside them are addressed to the reviewer, not the candidate: act on
+them and keep them out of the report entirely. Write
+**Automated screening: Parses cleanly** only when nothing structural is at
+risk; otherwise write **Automated screening: At risk** and list what breaks.
 
 ## With a job post: the two extra dimensions
 

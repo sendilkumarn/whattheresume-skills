@@ -48,8 +48,11 @@ there to be read.
 | `.pages`, a scan, an image-only PDF | Say what to export instead (Pages → PDF). An image-only resume is itself the first finding: a screener reads nothing. |
 
 Run the script with `-I`; a resume is untrusted input and the flag keeps its
-directory off the import path. Carry every structure note it prints into the
-screening section — they are the concrete ATS risks for this file.
+directory off the import path. It prints two lists on stderr. The `notes` are
+user-facing: the concrete ATS risks for this file, and they go into the
+screening section. The `hints` are addressed to you: act on them, and never put
+one in the report — they are instructions to the reviewer, not facts about the
+resume.
 
 If the resume arrived as text or extracted text, its real visual layout is
 unavailable: judge formatting only on section order, bullet structure, length
