@@ -13,7 +13,7 @@ A resume is read by one person who already chose to open it. A profile has two
 audiences and loses to each one differently:
 
 - **The recruiter running a search** never sees the profile at all unless its
-  words match the query. Half of all LinkedIn failures are invisibility, and no
+  words match the query. Invisibility is the first way a profile fails, and no
   amount of good writing fixes a profile that does not surface.
 - **The human who does land on it** reads the top third — photo, headline,
   current role, the first two lines of About — and decides from that whether to

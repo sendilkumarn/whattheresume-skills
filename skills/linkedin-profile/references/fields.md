@@ -1,7 +1,16 @@
 # The fields
 
-Limits are LinkedIn's as published and they do change. If a field rejects the
-text, trim to what it accepts.
+- [Headline](#headline)
+- [Photo and banner](#photo-and-banner)
+- [About](#about)
+- [Experience](#experience)
+- [Skills](#skills)
+- [Featured](#featured)
+- [Custom URL](#custom-url)
+- [Recommendations](#recommendations)
+- [Open to work](#open-to-work)
+- [Activity](#activity)
+- [The consistency pass](#the-consistency-pass)
 
 Two kinds of number appear below, and they are not equally solid.
 
@@ -44,8 +53,9 @@ humans, one narrow and specialist. Let them choose.
 
 ## Photo and banner
 
-- A face photo, head and shoulders, eyes visible, taken this decade. Profiles
-  with no photo are skipped at a rate no copy can overcome.
+- A face photo, head and shoulders, eyes visible, and recent enough to be
+  recognisably them. A photo can help a reader recognise the person; leave
+  the decision to the candidate.
 - No wedding crop, no sunglasses, no group shot, no avatar or logo for a person.
 - The banner is 1584 × 396 — LinkedIn's own recommended size, JPG or PNG under
   8MB (https://www.linkedin.com/help/linkedin/answer/a568217). The default blue
