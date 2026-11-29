@@ -28,8 +28,16 @@ Ask for one of these, in this order of preference:
 
 1. **The PDF export** — on their profile: *More → Save to PDF*. Read it with
    the Read tool. Closest to what a human sees.
-2. **The full data export** — *Settings → Data privacy → Get a copy of your
-   data*. The `Profile.csv` and `Positions.csv` give exact field contents.
+2. **The Profile and Positions data files** — *Settings → Data privacy → Get a
+   copy of your data*, then select those two categories rather than the larger
+   archive. Selected categories arrive in about ten minutes, and `Profile.csv`
+   and `Positions.csv` give the exact field contents. **Do not ask them for the
+   larger archive.** It takes up to a day (some categories are listed as
+   available within 48 hours) and includes messages, connections and account
+   history that a profile review does not need. Ask them to share only the
+   Profile and Positions files and remove any birth date or address fields
+   they do not want reviewed. The timing and categories are documented in
+   [LinkedIn's data-download help](https://www.linkedin.com/help/linkedin/answer/a1339364).
 3. **Pasted sections** — headline, About, each role, skills. Ask for the
    headline and About verbatim at minimum; those two carry most of the score.
 
