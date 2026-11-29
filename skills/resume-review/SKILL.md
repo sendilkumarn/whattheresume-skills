@@ -105,7 +105,8 @@ Write the full report to a markdown file beside the resume — `<name>-review.md
 `references/report-format.md`: grade, headline, the category line, and the
 priority fixes. The detail lives in the file, where they can work through it.
 
-Before handing it over, check your own quotes against the source:
+Before handing it over, run `check_quotes.py` over the report to check your own
+quotes against the source:
 
 ```bash
 set -o pipefail
@@ -118,18 +119,35 @@ python3 -I "<this skill's directory>/scripts/extract_resume.py" resume.docx \
 python3 -I "<this skill's directory>/scripts/check_quotes.py" resume.txt resume-review.md
 ```
 
-It exits non-zero on any quote that is not in the resume and shows the nearest
-real line. Fix the finding — copy the line character for character, or drop it.
-For a PDF read through the Read tool there is no exact text source, so check
-those against the rendered page yourself.
+`set -o pipefail` is not optional. A failed extraction writes nothing to stdout
+and exits non-zero, but a shell pipeline reports only the last command's status,
+so without `pipefail` the checker compares the report against an empty source,
+calls every quote NOT VERBATIM, and the failure looks like your findings. If the
+shell has no `pipefail`, run the extraction to a file, check its exit status,
+then run the checker.
 
-A resume is personal data. Keep it local:
+**An empty or failed extraction means stop and fix the extraction, never the
+findings.** If the source text is empty, every quote fails and every one of
+those failures is false.
 
-- Do not publish the resume, the review, or any part of either as an artifact,
-  a gist, a paste, or anything else with a URL unless they explicitly ask.
-- Do not put a name, email, phone number, or employer into a web search.
-- If they do ask for a shareable page, publish the review only, with the
-  contact block stripped, and say what you left out.
+Otherwise the checker exits non-zero on any quote that is not in the resume and
+shows the nearest real line. Fix the finding — copy the line character for
+character, or drop it. For a PDF read through the Read tool there is no exact
+text source, so check those against the rendered page yourself.
+
+The review, the letter and any rewritten resume are written as local files and
+they contain the candidate's own text, contact line included. Piping the
+extraction avoids a temp file; it does not mean nothing lands on disk. So:
+
+- **Nothing is published.** A resume, review, letter or profile never goes
+  anywhere with a URL — no artifact, gist or paste — unless the candidate
+  explicitly asks. If they do ask, publish the review or the letter only, never
+  the resume itself, with the contact block stripped, and say what you left out.
+- **Nothing about the candidate goes onto the network.** Never put their name,
+  email, phone number or employer into a web search or a fetched URL. One
+  exception, and only one: a job-post URL the candidate hands you may be
+  fetched, because they chose to share it. Nothing else about the employer is
+  researched — no company search, no news lookup, no "about us" page.
 
 ## 6. The rewrite pass, when they want one
 
@@ -138,7 +156,9 @@ Offer it once the review is delivered; do it when asked.
 Apply the accepted rewrites to the resume text and write a new file — never
 overwrite the original. Because every finding quoted the source verbatim, each
 replacement is an exact substitution; if a quote does not match the source
-character for character, the finding was wrong, so fix the finding.
+character for character, the finding was wrong, so fix the finding. The one
+exception is an extraction that failed or came back empty: then the source is
+wrong and the findings are untouched.
 
 Keep going until the page is actually sendable: re-run the review on the
 rewritten version if they ask for a second pass, and score it honestly rather
