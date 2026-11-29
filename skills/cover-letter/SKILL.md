@@ -76,9 +76,13 @@ Four paragraphs, 250-350 words, in `references/letter-craft.md`'s structure.
   attribute it as theirs, and mark anything unverified.
 - **Facts about the company come only from the post or from what the candidate
   told you.** Never invent a product, a value, a funding round, a mission or a
-  reason for admiring them. Do not search the web for the company unless they
-  ask — it puts their application into a search query, and a generic "I admire
-  your commitment to innovation" is worse than omitting the paragraph.
+  reason for admiring them. A generic "I admire your commitment to innovation"
+  is worse than omitting the paragraph.
+- **Nothing about the candidate goes onto the network.** Never put their name,
+  email, phone number or employer into a web search or a fetched URL. One
+  exception, and only one: a job-post URL the candidate hands you may be
+  fetched, because they chose to share it. Nothing else about the employer is
+  researched — no company search, no news lookup, no "about us" page.
 - **Leave `[bracketed placeholders]`** where only the candidate knows — a
   referral's name, the exact figure, the specific team. Collect them into a
   short list at the end so they can fill them in one pass.
@@ -101,9 +105,12 @@ Under the letter, add three short blocks:
 Then offer one revision pass: shorter, warmer, more technical, or in their own
 voice from a sample.
 
-A job application is personal data. Do not publish the letter, the resume or
-the company anywhere with a URL, and do not put their name or employer into a
-web search.
+A job application is personal data:
+
+- **Nothing is published.** A resume, review, letter or profile never goes
+  anywhere with a URL — no artifact, gist or paste — unless the candidate
+  explicitly asks. If they do ask, publish the review or the letter only, never
+  the resume itself, with the contact block stripped, and say what you left out.
 
 ## Hard rules
 

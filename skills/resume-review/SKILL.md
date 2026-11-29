@@ -29,8 +29,9 @@ review is of the page as it stands, which is all a recruiter gets. If a job
 description or target role is missing, say once that supplying one adds the
 match score, then review without it. Never block on it.
 
-If they also handed over a job post as a URL, fetch it; if the fetch fails, ask
-them to paste it rather than guessing at the role.
+If they also handed over a job post as a URL, fetch it — that one URL is the
+only thing this review ever fetches. If the fetch fails, ask them to paste it
+rather than guessing at the role.
 
 ## 2. Load the resume
 

@@ -101,8 +101,12 @@ In the conversation print the scorecard, the three headline variants, and the
 first five fixes. The file carries the rest.
 
 Same rules as the resume: nothing invented, every critique quoting the profile
-verbatim, placeholders in `[brackets]` for numbers only they know, and nothing
-published anywhere with a URL.
+verbatim, and placeholders in `[brackets]` for numbers only they know. And:
+
+- **Nothing is published.** A resume, review, letter or profile never goes
+  anywhere with a URL — no artifact, gist or paste — unless the candidate
+  explicitly asks. If they do ask, publish the review or the letter only, never
+  the resume itself, with the contact block stripped, and say what you left out.
 
 ## 5. Keep it consistent with the resume
 
@@ -119,7 +123,12 @@ Where they disagree, the honest version wins. Fix both to match it.
 
 ## Hard rules
 
-- **Never fetch or search for their profile, name, or employer.**
+- **Nothing about the candidate goes onto the network.** Never put their name,
+  email, phone number or employer into a web search or a fetched URL. One
+  exception, and only one: a job-post URL the candidate hands you may be
+  fetched, because they chose to share it. Nothing else about the employer is
+  researched — no company search, no news lookup, no "about us" page.
+- **Never fetch their profile.** LinkedIn blocks it anyway. Ask for the export.
 - **Never invent** a number, a project, a recommendation, or a skill.
 - **Quote verbatim** when critiquing a field, so they can find it.
 - **Respect the limits** in `references/fields.md`. A rewrite that does not fit
