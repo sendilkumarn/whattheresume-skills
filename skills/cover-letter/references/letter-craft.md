@@ -1,5 +1,13 @@
 # Letter craft
 
+- [The structure](#the-structure)
+- [Openers](#openers)
+- [The phrase blacklist](#the-phrase-blacklist)
+- [Hard situations](#hard-situations)
+- [Voice](#voice)
+- [The email version](#the-email-version)
+- [Formatting](#formatting)
+
 ## The structure
 
 Four paragraphs. 250-350 words. One page, always.

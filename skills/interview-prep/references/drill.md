@@ -1,5 +1,14 @@
 # The drill
 
+- [What an interviewer is actually scoring](#what-an-interviewer-is-actually-scoring)
+- [Probe patterns by claim type](#probe-patterns-by-claim-type)
+- [The answer shape](#the-answer-shape)
+- [The questions that are certain](#the-questions-that-are-certain)
+- [Questions to ask back](#questions-to-ask-back)
+- [By stage](#by-stage)
+- [Compensation, when it comes up](#compensation-when-it-comes-up)
+- [Mock interview conduct](#mock-interview-conduct)
+
 ## What an interviewer is actually scoring
 
 Not polish. Four things, and a candidate who knows this stops performing:

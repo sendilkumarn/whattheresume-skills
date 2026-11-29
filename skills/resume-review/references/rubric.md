@@ -1,5 +1,14 @@
 # The rubric
 
+1. [The one standard: the role it is aiming at](#the-one-standard-the-role-it-is-aiming-at)
+2. [The four categories](#the-four-categories)
+3. [Scoring calibration](#scoring-calibration)
+4. [Grade bands](#grade-bands)
+5. [Finding severity](#finding-severity)
+6. [The screening read](#the-screening-read)
+7. [With a job post: the two extra dimensions](#with-a-job-post-the-two-extra-dimensions)
+8. [The strategy read](#the-strategy-read)
+
 How to score a resume, and what the scores mean. Read this before putting a
 number on anything.
 

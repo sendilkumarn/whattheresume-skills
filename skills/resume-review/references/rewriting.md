@@ -1,5 +1,14 @@
 # Writing the replacement lines
 
+1. [The shape of a bullet that works](#the-shape-of-a-bullet-that-works)
+2. [When the number is unknown](#when-the-number-is-unknown)
+3. [Verbs](#verbs)
+4. [Length and density](#length-and-density)
+5. [The sections, and what each is for](#the-sections-and-what-each-is-for)
+6. [Formatting that survives a screener](#formatting-that-survives-a-screener)
+7. [Tense and person](#tense-and-person)
+8. [Tailoring to a job post](#tailoring-to-a-job-post)
+
 Every finding ships a line the candidate can paste in. This is the part that
 makes the review worth their time, and the part most reviews get wrong by
 answering a problem with "add more detail".
