@@ -1,0 +1,129 @@
+---
+name: linkedin-profile
+description: Review and rewrite a LinkedIn profile for the two audiences it actually has — the recruiter running a search, who never sees it unless the keywords match, and the human skimming the top third before deciding to reply. Field-by-field, paste-ready. Use when someone wants their LinkedIn reviewed, a better headline or About section, more recruiter messages, or their profile aligned with a resume or a target role.
+license: MIT
+metadata:
+  author: whattheresume
+  version: 0.1.0
+---
+
+# Review a LinkedIn profile
+
+A resume is read by one person who already chose to open it. A profile has two
+audiences and loses to each one differently:
+
+- **The recruiter running a search** never sees the profile at all unless its
+  words match the query. Half of all LinkedIn failures are invisibility, and no
+  amount of good writing fixes a profile that does not surface.
+- **The human who does land on it** reads the top third — photo, headline,
+  current role, the first two lines of About — and decides from that whether to
+  read on or move to the next of forty tabs.
+
+So the review runs field by field, in order of leverage, and every finding
+comes back as text they can paste into the field it belongs to.
+
+## 1. Get the profile
+
+Ask for one of these, in this order of preference:
+
+1. **The PDF export** — on their profile: *More → Save to PDF*. Read it with
+   the Read tool. Closest to what a human sees.
+2. **The full data export** — *Settings → Data privacy → Get a copy of your
+   data*. The `Profile.csv` and `Positions.csv` give exact field contents.
+3. **Pasted sections** — headline, About, each role, skills. Ask for the
+   headline and About verbatim at minimum; those two carry most of the score.
+
+**Do not fetch their profile from the web.** LinkedIn blocks it, and putting
+their name into a search or a URL fetch puts their job search on the record.
+If they paste a profile URL, ask for the export instead and say why in one line.
+
+Also ask, in the same message:
+
+| Input | Why it changes the review |
+|---|---|
+| The target role | Every keyword decision follows from it |
+| Open or quiet search | A quiet search rules out "Open to work" and a headline that announces availability |
+| Their resume, if they have one | Profile and resume must not contradict each other on dates, titles or scope |
+
+## 2. Score it on the right four things
+
+The resume rubric does not transfer whole. Score these, 0-100 each, using the
+calibration and grade bands in `../resume-review/references/rubric.md` (it
+ships in this plugin):
+
+| | What it measures |
+|---|---|
+| **Discoverability** | Would this profile appear in the searches a recruiter for the target role actually runs? Are the role's own terms present in the headline, the About, the job titles and the skills — the fields search weights most? |
+| **First impression** | Photo, banner, headline, current role, first two lines of About. What a stranger believes after four seconds. |
+| **Evidence** | Does the experience prove the claim, with numbers and mechanisms, the way a resume must? Use the `resume-review` rubric's standard here. |
+| **Credibility** | Recommendations, endorsements on the skills that matter, a visible trail of real work, a complete history with no unexplained holes. |
+
+Then an overall score and grade from the same bands, and a one-line verdict.
+
+## 3. Review field by field
+
+Read `references/fields.md` before writing. It carries each field's job, its
+limit, and what fails. Work in this order — it is the order of leverage, not
+the order they appear on screen:
+
+1. **Headline** — the single highest-leverage field on LinkedIn. It follows
+   their name everywhere: search results, comments, invitations, messages.
+   Give three variants.
+2. **About** — the first two lines are what shows before "see more". Those two
+   lines matter more than the rest of the section combined.
+3. **Experience** — current role first, with the same evidence standard as a
+   resume: outcome, mechanism, number.
+4. **Skills** — the search surface. The top three pinned are the ones humans
+   see; all of them feed search.
+5. **Photo, banner, custom URL, Featured** — cheap, fast, and usually ignored.
+6. **Recommendations, endorsements, activity** — the credibility layer.
+7. **Open to work, title alignment, headline/resume contradictions** — the
+   consistency pass.
+
+## 4. Deliver it
+
+Write `linkedin-review.md` beside the resume (or in the working directory),
+structured so each block can be pasted into the field it names:
+
+- The scorecard and the one-line verdict.
+- **Do these first** — up to five, ordered. On most profiles the headline and
+  the first two lines of About are two of them.
+- **Field by field.** For each: the current text quoted verbatim, what it costs
+  them, and the replacement, in a fenced block at the field's character limit
+  so it can be copied straight in. Three variants for the headline.
+- **Keywords you are missing** — the terms a recruiter for this role searches
+  that the profile never uses. Only ones they can honestly claim, and say which
+  field each belongs in.
+- **Delete these** — dead sections, stale skills, a 2015 volunteer entry,
+  anything inflating a claim the experience does not support.
+
+In the conversation print the scorecard, the three headline variants, and the
+first five fixes. The file carries the rest.
+
+Same rules as the resume: nothing invented, every critique quoting the profile
+verbatim, placeholders in `[brackets]` for numbers only they know, and nothing
+published anywhere with a URL.
+
+## 5. Keep it consistent with the resume
+
+If a resume is available, check the two against each other and report any
+mismatch as a finding — these get noticed in reference checks and they cost
+offers:
+
+- Dates that disagree, including month boundaries.
+- A title on one that is not on the other.
+- Scope inflated on the profile relative to the resume, or the reverse.
+- An employer on the resume missing from the profile with no explanation.
+
+Where they disagree, the honest version wins. Fix both to match it.
+
+## Hard rules
+
+- **Never fetch or search for their profile, name, or employer.**
+- **Never invent** a number, a project, a recommendation, or a skill.
+- **Quote verbatim** when critiquing a field, so they can find it.
+- **Respect the limits** in `references/fields.md`. A rewrite that does not fit
+  the field cannot be used. LinkedIn changes them; if a field rejects the text,
+  trim to what it accepts rather than arguing with it.
+- **Write in first person.** A profile in third person reads as a press release
+  about someone who is not in the room.

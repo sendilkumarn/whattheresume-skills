@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "whattheresume",
+  "version": "0.2.0",
+  "description": "Resume skills: a graded critique with every weak line quoted verbatim and a paste-ready rewrite, a match score against a specific job post, the cover letter, interview prep, and a LinkedIn pass.",
+  "author": {
+    "name": "Sendil Kumar N",
+    "url": "https://sendilkumarn.com"
+  },
+  "homepage": "https://whattheresume.com",
+  "repository": "https://github.com/sendilkumarn/whattheresume-skills",
+  "license": "MIT",
+  "keywords": [
+    "ats",
+    "career",
+    "cover-letter",
+    "cv",
+    "hiring",
+    "interview-prep",
+    "job-search",
+    "linkedin",
+    "resume",
+    "resume-review"
+  ]
+}

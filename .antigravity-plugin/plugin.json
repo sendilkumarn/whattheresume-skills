@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "whattheresume",
+  "displayName": "What The Resume",
+  "version": "0.2.0",
+  "description": "Resume skills: a graded critique with every weak line quoted verbatim and a paste-ready rewrite, a match score against a specific job post, the cover letter, interview prep, and a LinkedIn pass.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Review my resume and tell me why I am getting no replies",
+    "Tailor my resume to this job post",
+    "Write the cover letter for this application"
+  ],
+  "author": {
+    "name": "Sendil Kumar N",
+    "url": "https://sendilkumarn.com"
+  },
+  "homepage": "https://whattheresume.com",
+  "repository": "https://github.com/sendilkumarn/whattheresume-skills",
+  "license": "MIT",
+  "keywords": [
+    "ats",
+    "career",
+    "cover-letter",
+    "cv",
+    "hiring",
+    "interview-prep",
+    "job-search",
+    "linkedin",
+    "resume",
+    "resume-review"
+  ],
+  "skills": "./skills/"
+}
