@@ -82,8 +82,13 @@ the order they appear on screen:
 
 ## 4. Deliver it
 
-Write `linkedin-review.md` beside the resume (or in the working directory),
-structured so each block can be pasted into the field it names:
+Write `<name>-linkedin-profile.md` beside the resume (or in the working
+directory), where `<name>` is the profile owner or the basename of the file
+they handed over — so two profiles reviewed in one directory do not overwrite
+each other. If that path already exists for a different input, add a numeric
+suffix. Resume reviews use `<resume-name>-review.md`; interview prep checks
+that exact name.
+Structure the file so each block can be pasted into the field it names:
 
 - The scorecard and the one-line verdict.
 - **Do these first** — up to five, ordered. On most profiles the headline and
