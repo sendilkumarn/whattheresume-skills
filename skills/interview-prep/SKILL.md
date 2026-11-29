@@ -1,6 +1,6 @@
 ---
 name: interview-prep
-description: Prepare for the interview this specific resume will produce — every claim an interviewer will probe, honest framings for the gaps, answer skeletons built only from the candidate's own facts, the questions to ask back, and a live mock interview loop. Use when someone has an interview coming up, wants to practise, asks what they will be asked, needs help with "tell me about yourself", behavioural questions, or how to answer a weak spot in their resume.
+description: Prepares for the interview this specific resume will produce — every claim an interviewer will probe, honest framings for the gaps, answer skeletons built only from the candidate's own facts, the questions to ask back, and a live mock interview loop. Use when someone has an interview coming up, wants to practise, asks what they will be asked, needs help with "tell me about yourself", behavioural questions, or how to answer a weak spot in their resume.
 license: MIT
 metadata:
   author: whattheresume

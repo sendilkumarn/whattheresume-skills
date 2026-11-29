@@ -1,6 +1,6 @@
 ---
 name: cover-letter
-description: Write the cover letter for one specific application, built only from what the resume proves and what the job post asks for. Use when someone needs a cover letter, a letter of motivation, a note to a hiring manager, a referral intro, an application email, or wants an existing letter rewritten or cut down. Also covers the "why this company" paragraph and career-change framing.
+description: Writes the cover letter for one specific application, built only from what the resume proves and what the job post asks for. Use when someone needs a cover letter, a letter of motivation, a note to a hiring manager, a referral intro, an application email, or wants an existing letter rewritten or cut down. Also covers the "why this company" paragraph and career-change framing.
 license: MIT
 metadata:
   author: whattheresume

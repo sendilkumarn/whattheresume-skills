@@ -1,6 +1,6 @@
 ---
 name: linkedin-profile
-description: Review and rewrite a LinkedIn profile for the two audiences it actually has — the recruiter running a search, who never sees it unless the keywords match, and the human skimming the top third before deciding to reply. Field-by-field, paste-ready. Use when someone wants their LinkedIn reviewed, a better headline or About section, more recruiter messages, or their profile aligned with a resume or a target role.
+description: Reviews and rewrites a LinkedIn profile for the two audiences it actually has — the recruiter running a search, who never sees it unless the keywords match, and the human skimming the top third before deciding to reply. Field-by-field, paste-ready. Use when someone wants their LinkedIn reviewed, a better headline or About section, more recruiter messages, or their profile aligned with a resume or a target role.
 license: MIT
 metadata:
   author: whattheresume

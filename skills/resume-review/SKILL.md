@@ -1,6 +1,6 @@
 ---
 name: resume-review
-description: Review a resume the way a hiring manager reads it — an overall grade, category scores, every weak line quoted verbatim with a paste-ready rewrite, the six-second screening read, and a match score against a specific job post. Use when someone shares a resume or CV (PDF, DOCX, DOC, ODT, RTF, TXT, or pasted text) and wants a review, critique, score, grade, rewrite, ATS check, tailoring to a job description, or asks why their applications get no replies.
+description: Reviews a resume the way a hiring manager reads it — an overall grade, category scores, every weak line quoted verbatim with a paste-ready rewrite, the six-second screening read, and a match score against a specific job post. Use when someone shares a resume or CV (PDF, DOCX, DOC, ODT, RTF, TXT, or pasted text) and wants a review, critique, score, grade, rewrite, ATS check, tailoring to a job description, or asks why their applications get no replies.
 license: MIT
 metadata:
   author: whattheresume
