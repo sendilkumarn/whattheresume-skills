@@ -114,6 +114,9 @@ def stage(case: dict, model: str, output: Path, runner: str) -> Path:
         "and stop when the skill says to wait for the user.\n"
         "Do not modify the skills tree or access other personal files. "
         "Do not use other agents, fetch web pages or contact external services.\n"
+        "Bash runs `python3 -I ...` only, which is everything the skills need; any "
+        "other shell command is refused. A refusal there does not mean Bash is "
+        "unavailable, so run the skill's own scripts normally.\n"
     )
     (directory / 'prompt.txt').write_text(task, encoding='utf-8')
     result = {
