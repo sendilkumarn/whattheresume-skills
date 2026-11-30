@@ -200,25 +200,30 @@ python3 -I skills/resume-review/scripts/check_quotes.py examples/sample-resume.t
 ```
 
 `make check` gates on the repository checker, generated rules, script and
-evaluation-harness regressions, and Antigravity and Gemini validators when installed. Missing
+evaluation-harness regressions, and Antigravity and Gemini validators when
+installed. It also installs a clean `git archive` export with `agy` and checks
+that all four skills load from it — what someone who clones actually gets,
+symlinks included, rather than whatever is lying in the working tree. Missing
 external tools are reported as skips. Antigravity retains four expected
 warnings about root `AGENTS.md` and `GEMINI.md` (which serve other hosts),
 `commands/` serving other hosts, and its manifest taking precedence over
 `plugin.json`. Strict warning-free validation is therefore not a gate.
 
-[EVALUATING.md](EVALUATING.md) explains the 13 behavior scenarios, live runs
+[EVALUATING.md](EVALUATING.md) explains the 15 behavior scenarios, live runs
 on two models, and evidence-based grading. Offline CI runs the checks on macOS
 and Linux with Python 3.10 and 3.14; live model runs are a separate release check.
 
-[AGENTS.md](AGENTS.md) has the conventions for changing any of it, including
-the table that keeps the rubric in step with the app's
-`lib/report-schema.ts` and `lib/providers/prompt.ts`.
+[AGENTS.md](AGENTS.md) has the conventions for changing any of it.
+[CONTRIBUTING.md](CONTRIBUTING.md) is the short version for a first change,
+[CHANGELOG.md](CHANGELOG.md) records what each version did, and
+[SECURITY.md](SECURITY.md) says what counts as a vulnerability in a plugin that
+has no server and no key.
 
 ## Roadmap
 
 - `salary-negotiation` — the offer conversation, from the same evidence
 - `referral-outreach` — the note to a stranger who could refer them
-- Specialist subagents mirroring the app's `lib/providers/subagent-schemas.ts`
-  (reviewer, manager, recruiter, strategist, merger) for a deep parallel pass
+- Specialist subagents — reviewer, manager, recruiter, strategist — for a deep
+  parallel pass, once the single-pass behaviour is pinned down by scenarios
 
 MIT.

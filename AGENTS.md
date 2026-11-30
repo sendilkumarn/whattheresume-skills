@@ -84,7 +84,15 @@ fields, closed field sets, declared paths, symlink targets, skill frontmatter,
 command pairing, and whether the generated rules copies are stale. It runs in
 CI on Ubuntu and macOS with Python 3.10 and 3.14. `make check` also runs the
 script and evaluation-harness regressions, the rules sync check, and
-Antigravity/Gemini validators when installed. Missing external tools are skips.
+Antigravity/Gemini validators when installed. `make check-install` goes further:
+it exports the repository with `git archive`, installs that with `agy` into a
+throwaway `HOME`, and fails unless all four skills load and the extraction
+helper runs from the installed copy — what someone who clones actually gets,
+rather than whatever is lying in the working tree. Antigravity's CLI is not on a
+public package registry, so unlike the Gemini, Codex and Claude Code jobs it
+cannot run in CI; Cursor ships no headless install command at all, so that row
+of the support table rests on its manifest schema alone. Missing external tools
+are skips.
 
 ## Adding a harness
 
@@ -140,22 +148,17 @@ Antigravity/Gemini validators when installed. Missing external tools are skips.
 5. Bump `metadata.version` in the skill, and the plugin version in every
    manifest if the change is user-visible.
 
-## Keeping the rubric honest against the app
+## The rubric is the source
 
-The review mirrors the contract in `../whattheresume`. When either moves, move
-both:
+`skills/resume-review/references/rubric.md` holds the categories, the
+calibration and the grade bands, and `references/report-format.md` holds the
+section order. Nothing else defines them: this repository is the whole
+contract, so a change to either is a change to the review itself and wants a
+behaviour scenario rather than a note about keeping two copies in step.
 
-| Here | In the app |
-|---|---|
-| `skills/resume-review/references/rubric.md` — categories, calibration | `lib/report-schema.ts` (`CATEGORY_BRIEFS`, `CATEGORY_KEYS`) |
-| `skills/resume-review/references/rubric.md` — the reviewer's stance | `lib/providers/prompt.ts` (`SYSTEM_PROMPT`) |
-| `skills/resume-review/references/report-format.md` — section order | `lib/report-schema.ts` (`ResumeReportSchema` key order) |
-| Grade bands | `components/grade-mark.tsx` (`GRADE_NOTE`) |
-
-The app splits the review across specialist sub-agents in
-`lib/providers/subagent-schemas.ts` for latency. The skill does not: one
-in-session pass has the whole document in context, which is better for the
-cross-section judgements the strategy section depends on.
+The review is one in-session pass on purpose. Splitting it across specialist
+sub-agents would buy latency at the cost of the cross-section judgements the
+strategy section depends on, which need the whole document in one context.
 
 ## Release
 

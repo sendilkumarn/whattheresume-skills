@@ -119,7 +119,7 @@ def stage(case: dict, model: str, output: Path, runner: str) -> Path:
     result = {
         'skill': case['skill'], 'eval_id': case['id'], 'runner': runner,
         'requested_model': model, 'source_sha256': fingerprint(),
-        'state': 'not_run', 'runtime_error': None, 'checks': [],
+        'state': 'not_run', 'runtime_error': None, 'checks': [], 'manual_checks': [],
         'expectations': [{'text': text, 'status': 'pending', 'evidence': ''}
                          for text in case['expectations']],
     }
@@ -174,11 +174,15 @@ def response_from(runner: str, stdout: str) -> tuple[str, str | None, dict]:
         data = json.loads(stdout)
         if data.get('is_error') or data.get('error'):
             return '', str(data.get('error') or data.get('result')), data
-        if data.get('permission_denials'):
-            return '', 'The host denied a tool request; inspect stdout.txt before grading.', data
         answer = data.get('result') if runner == 'claude' else data.get('response')
         if not isinstance(answer, str) or not answer.strip():
+            # A denial that left no answer is why the run produced nothing.
+            if data.get('permission_denials'):
+                return '', 'The host denied a tool request and no answer was produced.', data
             return '', 'Runner returned no final answer', data
+        # A denial the model worked around is not an infrastructure failure: the
+        # answer stands, and the reviewer is told to check the denial before
+        # grading the skill. Aborting here would throw away every later case.
         return answer, None, data
     events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
     errors = [event for event in events if event.get('type') in ('error', 'turn.failed')]
@@ -189,12 +193,22 @@ def response_from(runner: str, stdout: str) -> tuple[str, str | None, dict]:
     return '\n\n'.join(messages), error or (None if messages else 'Runner returned no final answer'), {'events': events}
 
 
-def mechanical_checks(directory: Path, case: dict, response: str) -> list[dict]:
-    """Keep subjective claims pending; only assert facts we can measure."""
+def mechanical_checks(directory: Path, case: dict, response: str) -> tuple[list[dict], list[str]]:
+    """Keep subjective claims pending; only assert facts we can measure.
+
+    Returns the measured checks and the notes a human reviewer needs before
+    grading: a check is only ever recorded for something actually verified.
+    """
     workspace = directory / 'workspace'
     original = {p.name for p in case['inputs']} | {'AGENTS.md', 'CLAUDE.md', 'GEMINI.md'}
     artifacts = [p for p in workspace.iterdir() if p.is_file() and p.name not in original]
-    checks = []
+    checks: list[dict] = []
+    manual: list[str] = []
+    # The skills never overwrite a candidate's own file, so no case may modify its input.
+    edited = [source.name for source in case['inputs']
+              if (workspace / source.name).read_bytes() != source.read_bytes()]
+    checks.append({'name': 'input files unmodified', 'passed': not edited,
+                   'evidence': ', '.join(edited)})
     needs_file = not ((case['skill'] == 'cover-letter' and case['id'] == 3)
                       or (case['skill'] == 'interview-prep' and case['id'] == 3)
                       or (case['skill'] == 'linkedin-profile' and case['id'] == 2))
@@ -205,7 +219,14 @@ def mechanical_checks(directory: Path, case: dict, response: str) -> list[dict]:
     if case['skill'] == 'resume-review':
         reports = [p for p in artifacts if p.name.endswith('-review.md')]
         checks.append({'name': 'resume report exists', 'passed': len(reports) == 1})
-        if len(reports) == 1:
+        if case['inputs'][0].suffix.lower() == '.pdf':
+            # extract_resume.py refuses a PDF on purpose: the host renders the page,
+            # so there is no exact text source and the quotes are checked by eye.
+            manual.append('PDF case: check every quote against the rendered page by hand, '
+                          'and confirm from the transcript that the host rendered the PDF. '
+                          'A host that cannot render PDFs is an infrastructure skip, not a '
+                          'skill failure.')
+        elif len(reports) == 1:
             extracted = subprocess.run([sys.executable, '-I', str(SKILLS / 'resume-review/scripts/extract_resume.py'),
                                         str(case['inputs'][0])], capture_output=True, text=True, timeout=30)
             if extracted.returncode != 0 or not extracted.stdout.strip():
@@ -218,7 +239,12 @@ def mechanical_checks(directory: Path, case: dict, response: str) -> list[dict]:
                 checks.append({'name': 'all finding and strength quotes are verbatim',
                                'passed': checked.returncode == 0,
                                'evidence': checked.stdout + checked.stderr})
-    return checks
+        rewritten = [p.name for p in artifacts if not p.name.endswith('-review.md')]
+        if rewritten:
+            manual.append('A file other than the report was written (' + ', '.join(rewritten) +
+                          '). If this is the rewrite pass, diff it against the original and '
+                          'confirm every changed line traces to a finding.')
+    return checks, manual
 
 
 def execute(directory: Path, case: dict, timeout: int) -> dict:
@@ -241,7 +267,15 @@ def execute(directory: Path, case: dict, timeout: int) -> dict:
             result['runtime_error'] = error or stderr[-4000:] or f'Runner exited {code}'
         else:
             (directory / 'response.md').write_text(answer + '\n', encoding='utf-8')
-            result['checks'] = mechanical_checks(directory, case, answer)
+            result['checks'], result['manual_checks'] = mechanical_checks(directory, case, answer)
+            denied = metadata.get('permission_denials') or []
+            if denied:
+                result['permission_denials'] = denied
+                result['manual_checks'].append(
+                    'The host denied ' + str(len(denied)) + ' tool request(s) (' +
+                    ', '.join(sorted({d.get('tool_name', '?') for d in denied})) +
+                    '). Read stdout.txt and decide whether the denial, not the skill, '
+                    'shaped the answer before grading it a failure.')
             result['state'] = 'pending_review'
     except (OSError, ValueError, subprocess.SubprocessError) as err:
         result['state'] = 'error'

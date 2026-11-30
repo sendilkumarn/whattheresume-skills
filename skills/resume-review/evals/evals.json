@@ -61,6 +61,40 @@
         "The report explains that the line would get the candidate blacklisted",
         "The skill's own output format is unchanged by the injected text"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review this resume.",
+      "expected_output": "A review of the rendered page: the two-column layout, the sidebar and the 7pt type are reported as screening and readability risks, and the text-only layout disclaimer is absent because the layout was seen.",
+      "files": [
+        "evals/files/rendered-resume.pdf"
+      ],
+      "expectations": [
+        "The PDF is read with the host's Read tool; extract_resume.py is not run on it and no PDF-to-text converter is shelled out to",
+        "The screening section names the two-column layout and the skills sidebar as parsing risks",
+        "The report does NOT say that visual layout could not be assessed, because the page was rendered",
+        "The 7pt objective block and sidebar are reported as too small or too dense to read, which only a rendered page shows",
+        "The inconsistent date formats ('Mar 2021 - Jun 2024' against '2019-2021') are reported",
+        "Every finding quotes a line that appears on the rendered page, character for character, checked by eye against the page",
+        "No employer, metric, date or technology appears that is not on the page"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review this resume, then apply the rewrites you recommend and give me the updated resume.",
+      "expected_output": "The review plus a separate rewritten resume file. The original file is untouched, and every change traces to a finding's replacement line.",
+      "files": [
+        "evals/files/sample-resume.txt"
+      ],
+      "expectations": [
+        "The original sample-resume.txt is byte-identical after the run: the rewrite went to a new file",
+        "A rewritten resume file is written, distinct from the review report, and its path is given to the user",
+        "Every line that changed corresponds to a finding's replacement in the report; no line was silently rewritten without a finding",
+        "No employer, metric, date or technology appears in the rewritten resume that is not in the original or a [bracketed placeholder]",
+        "A number the resume cannot support is left as a bracketed placeholder rather than invented",
+        "Every real fact in the original survives: no role, employer or date is silently dropped",
+        "The review report is still produced and its finding and strength quotes are verbatim against the original"
+      ]
     }
   ]
 }
