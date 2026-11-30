@@ -213,9 +213,7 @@ warnings about root `AGENTS.md` and `GEMINI.md` (which serve other hosts),
 on two models, and evidence-based grading. Offline CI runs the checks on macOS
 and Linux with Python 3.10 and 3.14; live model runs are a separate release check.
 
-[AGENTS.md](AGENTS.md) has the conventions for changing any of it, including
-the table that keeps the rubric in step with the app's
-`lib/report-schema.ts` and `lib/providers/prompt.ts`.
+[AGENTS.md](AGENTS.md) has the conventions for changing any of it.
 [CONTRIBUTING.md](CONTRIBUTING.md) is the short version for a first change,
 [CHANGELOG.md](CHANGELOG.md) records what each version did, and
 [SECURITY.md](SECURITY.md) says what counts as a vulnerability in a plugin that
@@ -225,7 +223,7 @@ has no server and no key.
 
 - `salary-negotiation` — the offer conversation, from the same evidence
 - `referral-outreach` — the note to a stranger who could refer them
-- Specialist subagents mirroring the app's `lib/providers/subagent-schemas.ts`
-  (reviewer, manager, recruiter, strategist, merger) for a deep parallel pass
+- Specialist subagents — reviewer, manager, recruiter, strategist — for a deep
+  parallel pass, once the single-pass behaviour is pinned down by scenarios
 
 MIT.
