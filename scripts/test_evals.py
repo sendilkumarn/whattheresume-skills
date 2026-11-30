@@ -25,6 +25,9 @@ class EvalRunnerChecks(unittest.TestCase):
         self.output = Path(self.temp.name)
         self.case = runner.cases('cover-letter')[2]  # Missing job: answer should be a question.
 
+    def case_for(self, skill, eval_id):
+        return next(c for c in runner.cases(skill) if c['id'] == eval_id)
+
     def stage(self, model='test/model'):
         return runner.stage(self.case, model, self.output, 'claude')
 
@@ -34,9 +37,43 @@ class EvalRunnerChecks(unittest.TestCase):
 
     def test_all_scenarios_and_fixtures_are_present(self):
         cases = runner.cases()
-        self.assertEqual(len(cases), 13)
-        self.assertEqual(sum(len(c['expectations']) for c in cases), 62)
-        self.assertEqual(len({(c['skill'], c['id']) for c in cases}), 13)
+        self.assertEqual(len(cases), 15)
+        self.assertEqual(sum(len(c['expectations']) for c in cases), 76)
+        self.assertEqual(len({(c['skill'], c['id']) for c in cases}), 15)
+
+    def test_pdf_fixture_is_reproducible(self):
+        maker = importlib.util.spec_from_file_location(
+            'make_pdf_fixture', Path(__file__).with_name('make_pdf_fixture.py'))
+        module = importlib.util.module_from_spec(maker)
+        maker.loader.exec_module(module)
+        self.assertEqual(module.FIXTURE.read_bytes(), module.build())
+        self.assertTrue(module.FIXTURE.read_bytes().startswith(b'%PDF-'))
+
+    def test_pdf_case_defers_the_quote_check_to_a_human(self):
+        case = self.case_for('resume-review', 5)
+        self.assertEqual(case['inputs'][0].suffix, '.pdf')
+        directory = runner.stage(case, 'pdf/model', self.output, 'claude')
+        (directory / 'workspace' / 'dana-whitfield-review.md').write_text('# Review\n')
+        checks, manual = runner.mechanical_checks(directory, case, 'Report written.')
+        names = [check['name'] for check in checks]
+        # No extraction-based check is invented for a path that has no text source.
+        self.assertNotIn('all finding and strength quotes are verbatim', names)
+        self.assertNotIn('readable source for quote check', names)
+        self.assertTrue(all(check['passed'] for check in checks), checks)
+        self.assertTrue(any('rendered page' in note for note in manual), manual)
+
+    def test_a_modified_input_fails_even_when_a_deliverable_exists(self):
+        case = self.case_for('resume-review', 6)
+        directory = runner.stage(case, 'rewrite/model', self.output, 'claude')
+        workspace = directory / 'workspace'
+        (workspace / 'sample-resume.txt').write_text('overwritten in place')
+        (workspace / 'sample-resume-review.md').write_text('# Review\n')
+        checks, _ = runner.mechanical_checks(directory, case, 'Rewritten.')
+        failed = {check['name']: check for check in checks if not check['passed']}
+        self.assertIn('input files unmodified', failed)
+        self.assertIn('sample-resume.txt', failed['input files unmodified']['evidence'])
+        self.assertTrue(any(check['name'] == 'deliverable written' and check['passed']
+                            for check in checks), checks)
 
     def test_fixtures_cannot_escape_their_directory(self):
         file = runner.SKILLS / 'cover-letter/evals/evals.json'

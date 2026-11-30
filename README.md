@@ -206,7 +206,7 @@ warnings about root `AGENTS.md` and `GEMINI.md` (which serve other hosts),
 `commands/` serving other hosts, and its manifest taking precedence over
 `plugin.json`. Strict warning-free validation is therefore not a gate.
 
-[EVALUATING.md](EVALUATING.md) explains the 13 behavior scenarios, live runs
+[EVALUATING.md](EVALUATING.md) explains the 15 behavior scenarios, live runs
 on two models, and evidence-based grading. Offline CI runs the checks on macOS
 and Linux with Python 3.10 and 3.14; live model runs are a separate release check.
 

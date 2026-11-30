@@ -7,6 +7,7 @@
 # Gating (fails the build):
 #   scripts/check_plugin.py        manifests, skills, commands, rules copies
 #   scripts/sync_rules.py --check  a generated rules copy is stale
+#   scripts/make_pdf_fixture.py --check  the committed PDF fixture is stale
 #   agy plugin validate            Antigravity — only when `agy` is installed
 #   gemini extensions validate     Gemini CLI — only when `gemini` is installed
 #
@@ -56,6 +57,7 @@ check-evals:
 	@echo
 	@echo "==> evaluation harness regressions (offline, gating)"
 	@$(PYTHON) -I scripts/test_evals.py
+	@$(PYTHON) -I scripts/make_pdf_fixture.py --check
 
 ## check-antigravity: agy plugin validate (gating when installed)
 check-antigravity:
