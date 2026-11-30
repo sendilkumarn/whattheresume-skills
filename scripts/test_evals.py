@@ -130,11 +130,24 @@ class EvalRunnerChecks(unittest.TestCase):
         self.assertEqual(result['runtime_error'], 'Usage limit reached')
         self.assertEqual(self.quiet_summary(), 2)
 
-    def test_tool_denials_are_not_skill_failures(self):
+    def test_a_denial_the_model_worked_around_keeps_the_answer(self):
+        # A denied tool call that still produced an answer must not abort the run:
+        # doing so threw away every later case and both models in the first release run.
+        directory = self.stage()
+        answer = json.dumps({'result': 'Please share the job post.',
+                             'permission_denials': [{'tool_name': 'Bash'}]})
+        with mock.patch.object(runner, 'capture', return_value=(0, answer, '')):
+            result = runner.execute(directory, self.case, 10)
+        self.assertEqual(result['state'], 'pending_review')
+        self.assertEqual(result['permission_denials'], [{'tool_name': 'Bash'}])
+        self.assertTrue(any('denied' in note for note in result['manual_checks']))
+        self.assertIn('Please share the job post.', (directory / 'response.md').read_text())
+
+    def test_a_denial_with_no_answer_is_still_an_error(self):
         text, error, _ = runner.response_from('claude', json.dumps({
-            'result': 'Could not read the resume.', 'permission_denials': [{'tool': 'Read'}]}))
+            'result': '', 'permission_denials': [{'tool_name': 'Read'}]}))
         self.assertEqual(text, '')
-        self.assertIn('host denied', error)
+        self.assertIn('denied', error)
 
     def test_malformed_json_and_missing_command_are_errors(self):
         for capture in (mock.Mock(return_value=(0, 'bad JSON', '')),

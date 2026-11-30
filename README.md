@@ -200,7 +200,10 @@ python3 -I skills/resume-review/scripts/check_quotes.py examples/sample-resume.t
 ```
 
 `make check` gates on the repository checker, generated rules, script and
-evaluation-harness regressions, and Antigravity and Gemini validators when installed. Missing
+evaluation-harness regressions, and Antigravity and Gemini validators when
+installed. It also installs a clean `git archive` export with `agy` and checks
+that all four skills load from it — what someone who clones actually gets,
+symlinks included, rather than whatever is lying in the working tree. Missing
 external tools are reported as skips. Antigravity retains four expected
 warnings about root `AGENTS.md` and `GEMINI.md` (which serve other hosts),
 `commands/` serving other hosts, and its manifest taking precedence over

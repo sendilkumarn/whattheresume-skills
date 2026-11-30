@@ -9,6 +9,7 @@
 #   scripts/sync_rules.py --check  a generated rules copy is stale
 #   scripts/make_pdf_fixture.py --check  the committed PDF fixture is stale
 #   agy plugin validate            Antigravity — only when `agy` is installed
+#   agy plugin install             a clean export installs — when `agy` is installed
 #   gemini extensions validate     Gemini CLI — only when `gemini` is installed
 #
 # Advisory (prints, never fails):
@@ -28,10 +29,11 @@ PYTHON ?= python3
 SKILL_DIRS := $(wildcard $(ROOT)/skills/*/.)
 
 .PHONY: check sync help check-manifests check-rules check-antigravity \
-        check-gemini check-skill-spec check-agent-skills check-scripts check-evals
+        check-gemini check-skill-spec check-agent-skills check-scripts check-evals \
+        check-install
 
 check: check-manifests check-rules check-scripts check-evals check-antigravity check-gemini \
-       check-skill-spec check-agent-skills
+       check-install check-skill-spec check-agent-skills
 	@echo
 	@echo "make check: all gating validators passed."
 
@@ -77,6 +79,41 @@ check-gemini:
 		gemini extensions validate "$(ROOT)"; \
 	else \
 		echo "   skipped: gemini not on PATH (Gemini CLI)"; \
+	fi
+
+## check-install: a fresh install from a clean export actually loads (gating when installed)
+#
+# `agy plugin install` copies the directory it is given, so installing the
+# working tree would ship whatever is lying in it. A `git archive` export is
+# what someone who clones actually gets, symlinks included, so that is what is
+# installed here. Antigravity's CLI is not on a public package registry, so
+# this cannot run in CI the way the Gemini, Codex and Claude Code jobs do.
+check-install:
+	@echo
+	@echo "==> fresh install from a clean export (gating when installed)"
+	@if ! command -v agy >/dev/null 2>&1; then \
+		echo "   skipped: agy not on PATH (Antigravity CLI)"; \
+	elif ! git -C "$(ROOT)" rev-parse --git-dir >/dev/null 2>&1; then \
+		echo "   skipped: not a git checkout, so there is nothing to export"; \
+	else \
+		tmp=`mktemp -d`; \
+		trap 'rm -rf "$$tmp"' EXIT INT TERM; \
+		mkdir -p "$$tmp/export" "$$tmp/home"; \
+		git -C "$(ROOT)" archive HEAD | tar -x -C "$$tmp/export"; \
+		HOME="$$tmp/home" agy plugin install "$$tmp/export" >"$$tmp/install.log" 2>&1 || \
+			{ cat "$$tmp/install.log"; exit 1; }; \
+		listed=`HOME="$$tmp/home" agy plugin list 2>&1`; \
+		echo "$$listed" | grep -q 'whattheresume' || \
+			{ echo "   the installed plugin is not listed:"; echo "$$listed"; exit 1; }; \
+		echo "$$listed" | grep -q '4 skills' || \
+			{ echo "   expected 4 skills:"; echo "$$listed"; exit 1; }; \
+		for skill in resume-review cover-letter interview-prep linkedin-profile; do \
+			test -f "$$tmp/home/.gemini/config/plugins/whattheresume/skills/$$skill/SKILL.md" || \
+				{ echo "   missing installed skill: $$skill"; exit 1; }; \
+		done; \
+		python3 -I "$$tmp/home/.gemini/config/plugins/whattheresume/skills/resume-review/scripts/extract_resume.py" \
+			"$(ROOT)/examples/sample-resume.txt" >/dev/null 2>&1 || exit 1; \
+		echo "   agy: 4 skills installed from a clean export and the helper runs"; \
 	fi
 
 ## check-skill-spec: Gemini CLI's own per-skill validator (advisory)

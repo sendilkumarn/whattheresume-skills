@@ -84,7 +84,15 @@ fields, closed field sets, declared paths, symlink targets, skill frontmatter,
 command pairing, and whether the generated rules copies are stale. It runs in
 CI on Ubuntu and macOS with Python 3.10 and 3.14. `make check` also runs the
 script and evaluation-harness regressions, the rules sync check, and
-Antigravity/Gemini validators when installed. Missing external tools are skips.
+Antigravity/Gemini validators when installed. `make check-install` goes further:
+it exports the repository with `git archive`, installs that with `agy` into a
+throwaway `HOME`, and fails unless all four skills load and the extraction
+helper runs from the installed copy — what someone who clones actually gets,
+rather than whatever is lying in the working tree. Antigravity's CLI is not on a
+public package registry, so unlike the Gemini, Codex and Claude Code jobs it
+cannot run in CI; Cursor ships no headless install command at all, so that row
+of the support table rests on its manifest schema alone. Missing external tools
+are skips.
 
 ## Adding a harness
 

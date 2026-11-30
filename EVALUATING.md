@@ -139,8 +139,13 @@ Notes like this are written to `manual_checks` in `result.json`.
 Live runs send the committed synthetic fixtures to your chosen model provider.
 Do not replace them with personal resumes. The runner has no input option for
 a candidate's own file. Agent CLIs retain their normal permission controls;
-no sandbox or approval bypass is enabled. Review the recorded transcript for
-permission denials before grading a response as a skill failure.
+no sandbox or approval bypass is enabled. Bash is allowed only for
+`python3 -I`, because that is all the skills need, so a model that reaches for
+`ls` or `cat` instead of the Read tool will be denied. A denial it worked
+around is recorded in `permission_denials` and `manual_checks` and the answer
+still stands; only a denial that left no answer at all is an infrastructure
+error. Review the recorded transcript for permission denials before grading a
+response as a skill failure.
 
 ## Reviewing results
 

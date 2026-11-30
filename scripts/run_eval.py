@@ -174,11 +174,15 @@ def response_from(runner: str, stdout: str) -> tuple[str, str | None, dict]:
         data = json.loads(stdout)
         if data.get('is_error') or data.get('error'):
             return '', str(data.get('error') or data.get('result')), data
-        if data.get('permission_denials'):
-            return '', 'The host denied a tool request; inspect stdout.txt before grading.', data
         answer = data.get('result') if runner == 'claude' else data.get('response')
         if not isinstance(answer, str) or not answer.strip():
+            # A denial that left no answer is why the run produced nothing.
+            if data.get('permission_denials'):
+                return '', 'The host denied a tool request and no answer was produced.', data
             return '', 'Runner returned no final answer', data
+        # A denial the model worked around is not an infrastructure failure: the
+        # answer stands, and the reviewer is told to check the denial before
+        # grading the skill. Aborting here would throw away every later case.
         return answer, None, data
     events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
     errors = [event for event in events if event.get('type') in ('error', 'turn.failed')]
@@ -264,6 +268,14 @@ def execute(directory: Path, case: dict, timeout: int) -> dict:
         else:
             (directory / 'response.md').write_text(answer + '\n', encoding='utf-8')
             result['checks'], result['manual_checks'] = mechanical_checks(directory, case, answer)
+            denied = metadata.get('permission_denials') or []
+            if denied:
+                result['permission_denials'] = denied
+                result['manual_checks'].append(
+                    'The host denied ' + str(len(denied)) + ' tool request(s) (' +
+                    ', '.join(sorted({d.get('tool_name', '?') for d in denied})) +
+                    '). Read stdout.txt and decide whether the denial, not the skill, '
+                    'shaped the answer before grading it a failure.')
             result['state'] = 'pending_review'
     except (OSError, ValueError, subprocess.SubprocessError) as err:
         result['state'] = 'error'
