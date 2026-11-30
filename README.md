@@ -216,6 +216,10 @@ and Linux with Python 3.10 and 3.14; live model runs are a separate release chec
 [AGENTS.md](AGENTS.md) has the conventions for changing any of it, including
 the table that keeps the rubric in step with the app's
 `lib/report-schema.ts` and `lib/providers/prompt.ts`.
+[CONTRIBUTING.md](CONTRIBUTING.md) is the short version for a first change,
+[CHANGELOG.md](CHANGELOG.md) records what each version did, and
+[SECURITY.md](SECURITY.md) says what counts as a vulnerability in a plugin that
+has no server and no key.
 
 ## Roadmap
 
