@@ -37,9 +37,9 @@ class EvalRunnerChecks(unittest.TestCase):
 
     def test_all_scenarios_and_fixtures_are_present(self):
         cases = runner.cases()
-        self.assertEqual(len(cases), 15)
-        self.assertEqual(sum(len(c['expectations']) for c in cases), 76)
-        self.assertEqual(len({(c['skill'], c['id']) for c in cases}), 15)
+        self.assertEqual(len(cases), 19)
+        self.assertEqual(sum(len(c['expectations']) for c in cases), 103)
+        self.assertEqual(len({(c['skill'], c['id']) for c in cases}), 19)
 
     def test_pdf_fixture_is_reproducible(self):
         maker = importlib.util.spec_from_file_location(

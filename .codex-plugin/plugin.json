@@ -1,7 +1,7 @@
 {
   "name": "whattheresume",
   "version": "0.0.1",
-  "description": "Resume review that quotes every weak line with a paste-ready rewrite and scores it against a job post, plus the cover letter, interview prep and LinkedIn.",
+  "description": "Resume review that quotes every weak line with a paste-ready rewrite and scores it against a job post, plus the ATS-aware rebuild for one application, the cover letter, interview prep and LinkedIn.",
   "author": {
     "name": "Sendil Kumar N",
     "url": "https://sendilkumarn.com"
@@ -24,8 +24,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "What The Resume",
-    "shortDescription": "Resume review, cover letters, interview prep, LinkedIn",
-    "longDescription": "Resume skills: a graded critique with every weak line quoted verbatim and a paste-ready rewrite, a match score against a specific job post, the cover letter, interview prep, and a LinkedIn pass.",
+    "shortDescription": "Resume review, ATS-aware tailoring, cover letters, interview prep, LinkedIn",
+    "longDescription": "Resume skills: a graded critique with every weak line quoted verbatim and a paste-ready rewrite, a match score against a specific job post, a rebuild for the applicant tracking system behind a job link, the cover letter, interview prep, and a LinkedIn pass.",
     "developerName": "Sendil Kumar N",
     "category": "Productivity",
     "capabilities": [
@@ -37,6 +37,7 @@
     "defaultPrompt": [
       "Review my resume and tell me why I am getting no replies",
       "Tailor my resume to this job post",
+      "Which ATS is behind this job link, and what should I send them?",
       "Write the cover letter for this application"
     ],
     "brandColor": "#4F5B92",

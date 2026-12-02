@@ -1,0 +1,14 @@
+Senior Software Engineer, Payments — Harborline
+Posted on LinkedIn: https://www.linkedin.com/jobs/view/3912884471
+Easy Apply
+
+What you'll do
+- Build and operate the services that move money for 800k monthly users
+- Own idempotency and reconciliation for card and ACH flows
+- Partner with risk on dispute automation
+
+What we need
+- 5+ years backend experience, ideally in payments or fintech
+- Strong SQL and a relational data modelling background
+- Experience with Node.js or Go services in production
+- Comfort with on-call for money-critical systems

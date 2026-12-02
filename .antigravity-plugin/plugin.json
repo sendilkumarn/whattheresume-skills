@@ -3,11 +3,11 @@
   "name": "whattheresume",
   "displayName": "What The Resume",
   "version": "0.0.1",
-  "description": "Resume review that quotes every weak line with a paste-ready rewrite and scores it against a job post, plus the cover letter, interview prep and LinkedIn.",
+  "description": "Resume review that quotes every weak line with a paste-ready rewrite and scores it against a job post, plus the ATS-aware rebuild for one application, the cover letter, interview prep and LinkedIn.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Review my resume and tell me why I am getting no replies",
-    "Tailor my resume to this job post",
+    "Which ATS is behind this job link, and what should I send them?",
     "Write the cover letter for this application"
   ],
   "author": {

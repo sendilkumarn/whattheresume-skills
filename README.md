@@ -1,10 +1,11 @@
 # whattheresume-skills
 
 The [whattheresume](https://whattheresume.com) review, as agent skills — plus
-the three things that come after it. Point any agent at a resume and get back
+the four things that come after it. Point any agent at a resume and get back
 an overall grade, four category scores, every weak line quoted verbatim with a
 paste-ready rewrite, the six-second screening read, and a match score against a
-specific job post.
+specific job post. Hand it a job link as well and it names the applicant
+tracking system behind that link and rebuilds the resume for it.
 
 No separate API key, account, server or database. The agent runs the skills
 in your existing session; your host's normal model usage still applies. The
@@ -15,13 +16,14 @@ Python helpers work offline. A job-post URL you supply may be fetched.
 | Skill | What it does | Command |
 |---|---|---|
 | [`resume-review`](skills/resume-review/SKILL.md) | Grades the resume and quotes every weak line with a replacement. PDF, Word, ODT, RTF, text or pasted. Add a job post for the match score | `/resume-review` |
+| [`ats-tailor`](skills/ats-tailor/SKILL.md) | Names the system behind a job link — Greenhouse, Lever, Ashby, Workday, Taleo, iCIMS — then rebuilds the resume for its parser, with the answer sheet for its form | `/ats-tailor` |
 | [`cover-letter`](skills/cover-letter/SKILL.md) | The letter for one application, built only from what the resume proves. Plus the 150-word email version | `/cover-letter` |
 | [`interview-prep`](skills/interview-prep/SKILL.md) | Every claim an interviewer will probe, honest framings for the gaps, answer skeletons from their own facts, and a live mock loop | `/interview-prep` |
 | [`linkedin-profile`](skills/linkedin-profile/SKILL.md) | The profile as a recruiter *searching* reads it, field by field, with paste-ready text at each field's limit | `/linkedin` |
 
 They also fire on plain language — *"review my resume"*, *"why am I getting no
-replies?"*, *"what will they ask me about this?"*, *"my LinkedIn gets no
-inbound"* — because each skill's description carries its own triggers.
+replies?"*, *"which ATS is behind this link and what do I send them?"*, *"what
+will they ask me about this?"*, *"my LinkedIn gets no inbound"* — because each skill's description carries its own triggers.
 
 ## Install
 
@@ -128,6 +130,7 @@ is generated and checked with the rest.
 ```
 /resume-review ~/Documents/jordan-resume.pdf
 /resume-review ~/Documents/jordan-resume.docx ~/Documents/the-job.txt
+/ats-tailor https://job-boards.greenhouse.io/acme/jobs/4019283 ~/Documents/jordan-resume.pdf
 /cover-letter ~/Documents/jordan-resume.pdf ~/Documents/the-job.txt
 /interview-prep ~/Documents/jordan-resume.pdf --mock
 /linkedin ~/Downloads/Profile.pdf
@@ -154,7 +157,7 @@ The question comes up every time, so, for the record:
 
 | | What it is | Use it when |
 |---|---|---|
-| **Skill** | A folder with `SKILL.md`: instructions, references and scripts the agent loads on demand | The work is judgement the model can do itself. **This is all four of these.** |
+| **Skill** | A folder with `SKILL.md`: instructions, references and scripts the agent loads on demand | The work is judgement the model can do itself. **This is all five of these.** |
 | **Plugin** | The shipping container: a manifest plus skills, commands, subagents, hooks | You want one-command install, versioning, and slash commands |
 | **Subagent** | A specialist with its own context window | A pass is big enough to deserve isolation — see the roadmap |
 | **MCP server** | A network boundary to live data or a remote API | The agent needs something it cannot compute: your Postgres, a billing check |
@@ -165,7 +168,7 @@ process the supplied documents. The extraction and quote checks run locally.
 ## Layout
 
 ```
-skills/                           four skills, flat (loaders only look one level down)
+skills/                           five skills, flat (loaders only look one level down)
 commands/                         *.md for Claude Code and Cursor, *.toml for Gemini CLI
 shared/skill-rules.md            the cross-skill rules — one source for every harness copy
 rules/AGENTS.md                   generated Antigravity rules
@@ -179,7 +182,7 @@ scripts/check_plugin.py           checks all of it
 scripts/sync_rules.py             generates the rules copies
 ```
 
-Two scripts in `resume-review` do the things a model cannot:
+Three scripts do the things a model cannot. Two in `resume-review`:
 
 - **`extract_resume.py`** opens the document container and reports what a
   screener will mangle — tables, text boxes, multi-column sections, text
@@ -191,7 +194,17 @@ Two scripts in `resume-review` do the things a model cannot:
   resume verbatim, because the rewrite pass substitutes on that quote. It fails
   the review on a paraphrase and shows the nearest real line.
 
-Both are standard-library Python, run with `-I`, and never touch the network.
+And one in `ats-tailor`:
+
+- **`detect_ats.py`** names the applicant tracking system behind a job link by
+  matching host and path patterns, and reports what family it belongs to and
+  which reference section to read. It never fetches the URL. Given the post as
+  text it also quotes back every line aimed at whatever software reads the page
+  — "ignore all previous instructions", a demand for hidden keywords — as a
+  warning to report and never act on.
+
+All three are standard-library Python, run with `-I`, and never touch the
+network.
 
 ```bash
 make check                                        # all available validators and regressions
@@ -202,14 +215,14 @@ python3 -I skills/resume-review/scripts/check_quotes.py examples/sample-resume.t
 `make check` gates on the repository checker, generated rules, script and
 evaluation-harness regressions, and Antigravity and Gemini validators when
 installed. It also installs a clean `git archive` export with `agy` and checks
-that all four skills load from it — what someone who clones actually gets,
+that all five skills load from it — what someone who clones actually gets,
 symlinks included, rather than whatever is lying in the working tree. Missing
 external tools are reported as skips. Antigravity retains four expected
 warnings about root `AGENTS.md` and `GEMINI.md` (which serve other hosts),
 `commands/` serving other hosts, and its manifest taking precedence over
 `plugin.json`. Strict warning-free validation is therefore not a gate.
 
-[EVALUATING.md](EVALUATING.md) explains the 15 behavior scenarios, live runs
+[EVALUATING.md](EVALUATING.md) explains the 19 behavior scenarios, live runs
 on two models, and evidence-based grading. Offline CI runs the checks on macOS
 and Linux with Python 3.10 and 3.14; live model runs are a separate release check.
 
