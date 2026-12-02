@@ -228,9 +228,10 @@ and Linux with Python 3.10 and 3.14; live model runs are a separate release chec
 
 [AGENTS.md](AGENTS.md) has the conventions for changing any of it.
 [CONTRIBUTING.md](CONTRIBUTING.md) is the short version for a first change,
-[CHANGELOG.md](CHANGELOG.md) records what each version did, and
-[SECURITY.md](SECURITY.md) says what counts as a vulnerability in a plugin that
-has no server and no key.
+[CHANGELOG.md](CHANGELOG.md) records what each version did,
+[LISTINGS.md](LISTINGS.md) holds the one copy of the listing text every host
+gets, and [SECURITY.md](SECURITY.md) says what counts as a vulnerability in a
+plugin that has no server and no key.
 
 ## Roadmap
 
