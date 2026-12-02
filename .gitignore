@@ -1,6 +1,9 @@
 .DS_Store
 __pycache__/
 node_modules/
+# Evaluation runs are staged outside the repository, so there is nothing to
+# ignore for them; scripts/run_eval.py refuses an --output path inside it.
+#
 # reviews, letters and prep docs written next to a real resume — never commit
 # someone's resume or what was said about it
 /*-review.md
@@ -8,4 +11,3 @@ node_modules/
 /*-interview-prep.md
 /*-linkedin-profile.md
 /*-linkedin-profile-[0-9]*.md
-/eval-results/

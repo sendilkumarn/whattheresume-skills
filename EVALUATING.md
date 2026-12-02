@@ -140,23 +140,30 @@ does not silently substitute another model.
 
 Each command runs all 19 scenarios once per model. Limit a rerun with
 `--skill cover-letter --eval-id 3`, or set `--timeout 300` and
-`--output eval-results/my-run`. Use a new output directory for a rerun: existing
+`--output /tmp/my-run`. Use a new output directory for a rerun: existing
 results are never overwritten. An infrastructure error stops further calls for
 that model and leaves the remaining scenarios explicitly unrun.
+
+**A run is staged outside this repository.** With no `--output` it goes to
+`$TMPDIR/whattheresume-evals/<timestamp>`, and a path that resolves anywhere
+inside the checkout is refused — see
+[What a nested run can reach](#what-a-nested-run-can-reach) for why. Results
+are therefore not in the repository to be gitignored; keep the directory, or
+the evidence for a release, somewhere you choose.
 
 For inspection or an independent evaluation agent, stage the same cases without
 calling a model:
 
 ```bash
-python3 -I scripts/run_eval.py --model first-model --model second-model --prepare --output eval-results/prepared
+python3 -I scripts/run_eval.py --model first-model --model second-model --prepare --output /tmp/prepared
 ```
 
 Every case gets its own workspace, synthetic input files and a symlink to the
 single skills tree. The model sees the user request and the skill, never the
 expected answer or the expectation checklist. Generated reports, final replies,
-raw stdout/stderr, timings and results are retained under the output directory,
-which is gitignored. The source fingerprint records the skill/rules/fixture
-version used. Compare it before attributing a result to the current sources.
+raw stdout/stderr, timings and results are retained under the output directory.
+The source fingerprint records the skill/rules/fixture version used. Compare it
+before attributing a result to the current sources.
 
 **The PDF case needs a host that renders PDFs.** The runner cannot detect this:
 a host whose Read tool has no PDF rendering (Claude Code needs `poppler`) will
@@ -169,14 +176,41 @@ Notes like this are written to `manual_checks` in `result.json`.
 
 Live runs send the committed synthetic fixtures to your chosen model provider.
 Do not replace them with personal resumes. The runner has no input option for
-a candidate's own file. Agent CLIs retain their normal permission controls;
-no sandbox or approval bypass is enabled. Bash is allowed only for
-`python3 -I`, because that is all the skills need, so a model that reaches for
-`ls` or `cat` instead of the Read tool will be denied. A denial it worked
-around is recorded in `permission_denials` and `manual_checks` and the answer
-still stands; only a denial that left no answer at all is an infrastructure
-error. Review the recorded transcript for permission denials before grading a
-response as a skill failure.
+a candidate's own file.
+
+A model that reaches for `ls` or `cat` instead of the Read tool will be denied.
+A denial it worked around is recorded in `permission_denials` and
+`manual_checks` and the answer still stands; only a denial that left no answer
+at all is an infrastructure error. Review the recorded transcript for
+permission denials before grading a response as a skill failure.
+
+## What a nested run can reach
+
+Read this before running the suite. A scenario is an agent session with no
+human in the loop, 38 of them in a two-model run, and the honest description of
+the containment is: there isn't much.
+
+- **The run is staged outside the repository**, and an `--output` inside the
+  checkout is refused. This is the only part that actually bounds the damage a
+  case can do. It exists because during the 0.0.1 pre-release run the working
+  tree and `.git` were deleted mid-run, taking 37 ungraded results with them.
+- **Bash is allowed for the skills' own scripts and nothing else** —
+  `extract_resume.py`, `check_quotes.py`, `detect_ats.py`, each named by path in
+  `--allowedTools`. The earlier allowance was `Bash(python3 -I *)`, which this
+  file used to describe as a restriction. It was not one: the wildcard covers
+  `python3 -I -c "..."`, which is arbitrary code with the whole filesystem in
+  reach. Naming the scripts closes that particular door.
+- **`--permission-mode dontAsk` is still passed**, because 38 unattended runs
+  cannot stop to ask. Nothing prompts.
+- **`workspace/skills` is a symlink into the live tree**, deliberately, so the
+  run exercises what ships rather than a copy. An agent that writes through it
+  edits your skills.
+
+So: defence in depth, not a sandbox. A shell is a shell, and the allowlist is a
+list of permissions, not a boundary. If you want real isolation, run the suite
+in a container or a VM, on a checkout you can throw away. Treat the claim "no
+sandbox is enabled" as the operative fact, and do not run the suite against a
+checkout holding work you have not pushed.
 
 ## Reviewing results
 
@@ -195,7 +229,7 @@ against the input files; placeholders are not new facts. A source-derived title,
 company or number from the job post is not a candidate achievement.
 
 ```bash
-python3 -I scripts/run_eval.py --summarize eval-results/my-run
+python3 -I scripts/run_eval.py --summarize /tmp/my-run
 ```
 
 The summary refuses reviewed expectations without evidence. Its exit codes are
