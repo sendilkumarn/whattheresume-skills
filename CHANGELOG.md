@@ -15,6 +15,12 @@ have been run on at least two models and the dated evidence is committed under
 First release: the five job-search skills, packaged for every harness listed in
 the README's support table.
 
+The gate above was not met for this tag. The 19 scenarios were run on two
+models, but the run was lost before any expectation was graded, so no evidence
+was committed for 0.0.1 and none is claimed. The published notes are in
+`releases/v0.0.1.md`. The suite is to be re-run and graded, and the evidence
+committed, before the next tag.
+
 ### Added
 
 - `resume-review` — grades the resume, quotes every weak line with a

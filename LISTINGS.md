@@ -60,14 +60,26 @@ one exception is a job-post URL the candidate hands over.
 
 **Keywords / topics.** The manifests already carry: `ats`, `career`,
 `cover-letter`, `cv`, `hiring`, `interview-prep`, `job-search`, `linkedin`,
-`resume`, `resume-review`. For GitHub topics add the ones people search by
-name: `greenhouse`, `lever`, `ashby`, `workday`, `agent-skills`,
-`claude-code`, `gemini-cli`, `applicant-tracking-system`.
+`resume`, `resume-review`. GitHub topics add the ones people search by name:
 
-**GitHub repository description.**
-
+```bash
+gh repo edit sendilkumarn/whattheresume-skills \
+  --add-topic ats --add-topic resume --add-topic resume-review --add-topic cv \
+  --add-topic career --add-topic job-search --add-topic cover-letter \
+  --add-topic interview-prep --add-topic linkedin --add-topic hiring \
+  --add-topic agent-skills --add-topic claude-code --add-topic gemini-cli \
+  --add-topic applicant-tracking-system --add-topic greenhouse \
+  --add-topic lever --add-topic ashby --add-topic workday
 ```
-Resume review, ATS-aware tailoring, cover letter, interview prep and LinkedIn — agent skills for every harness. No key, no account.
+
+**GitHub repository description and homepage.** Paste the command, not a
+reference to this file — a placeholder pasted literally is what 0.0.1 shipped
+with for its first hours:
+
+```bash
+gh repo edit sendilkumarn/whattheresume-skills \
+  --description "Resume review, ATS-aware tailoring, cover letter, interview prep and LinkedIn — agent skills for every harness. No key, no account." \
+  --homepage "https://whattheresume.com"
 ```
 
 ## The rows
@@ -76,8 +88,8 @@ Status: `todo`, `submitted`, `listed`, or `n/a` with the reason.
 
 | Where | Needs | Verify first | Status |
 |---|---|---|---|
-| GitHub repository metadata | Description and topics above, a social-preview image | Nothing; it is your own repo | todo |
-| GitHub release `v0.0.1` | The CHANGELOG entry as the release body, the evidence under `releases/` linked | Nothing | todo |
+| GitHub repository metadata | The two `gh repo edit` commands above, and a social-preview image | Nothing; it is your own repo | **partly done** — 2026-12-02: 7 topics set; the description was set to a literal placeholder and the homepage is empty, so both commands still need running |
+| GitHub release `v0.0.1` | `gh release create v0.0.1 --notes-file releases/v0.0.1.md` | Nothing | **todo** — 2026-12-02: the tag `v0.0.1` exists but no release object does, so the Releases page is empty |
 | Claude Code plugin marketplace | `.claude-plugin/marketplace.json` (present) and the README install block (present) | Whether Anthropic lists third-party marketplaces anywhere central, or whether discovery is by repository link only | todo |
 | Codex plugin marketplace | `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`, both present with the listing `interface` block | Whether OpenAI runs a submission or index for plugin marketplaces, in Codex's own docs | todo |
 | Gemini CLI extensions | `gemini-extension.json` (present) | Whether the Gemini CLI project keeps a public extensions index and what it takes; its extension docs are the source | todo |
@@ -96,6 +108,12 @@ Everything in the table assumes a released tag. The release gate is in
 evidence committed under `releases/`. A listing that points at an unreleased
 branch is the one mistake that is hard to undo, because the first impression is
 spent.
+
+`v0.0.1` was tagged on 2026-12-02 before the scenarios were graded, and the
+0.0.1 CHANGELOG entry says so. Hold the submission rows until the suite has
+been re-run and graded: every row below spends a first impression, and the
+first thing a careful reader checks is whether the repository's own gate was
+honoured.
 
 ## After each one
 

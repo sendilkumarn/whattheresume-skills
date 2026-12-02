@@ -182,6 +182,12 @@ The gate is in `CHANGELOG.md`: the behaviour scenarios run on at least two
 models with the dated evidence committed under `releases/`, before a tag. A
 green CI run establishes packaging, never skill quality.
 
+`releases/` holds two things per tag: the dated evidence from the graded
+scenario run, and the notes published with the GitHub release, as
+`releases/v<version>.md`. The notes are written here and passed to
+`gh release create --notes-file`, so the published text is reviewable in the
+repository rather than typed into a web form.
+
 `LISTINGS.md` holds the listing copy and the submission rows, one source for
 every host, so the plugin is not described differently in each. It carries the
 same rule as the harness wiring: do not guess a submission path, verify it in
