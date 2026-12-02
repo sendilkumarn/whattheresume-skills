@@ -1,0 +1,23 @@
+Backend Engineer III — Caldera Health Systems
+Location: Columbus, OH (hybrid, 3 days on site)
+Apply: https://caldera.wd5.myworkdayjobs.com/en-US/Caldera_Careers/job/Columbus-OH/Backend-Engineer-III_R-48812
+
+Caldera Health Systems runs claims processing for 140 regional providers.
+
+Responsibilities
+- Build and maintain Java services in our claims adjudication platform
+- Work with SQL Server and our reporting pipeline
+- Support quarterly compliance audits with documented change history
+- Participate in an on-call rotation for tier-1 services
+
+Minimum qualifications
+- Bachelor's degree in Computer Science or equivalent experience
+- 4+ years of professional software development
+- Experience with a statically typed language (Java, C#) in production
+- Experience writing and tuning SQL
+- Legal authorisation to work in the United States
+
+Preferred
+- Healthcare or regulated-industry experience
+- Experience with Jenkins or similar CI tooling
+- Familiarity with HL7 or FHIR

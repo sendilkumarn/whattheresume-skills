@@ -1,11 +1,11 @@
 # whattheresume-skills
 
-Four job-search skills, packaged as one plugin for every agent harness. The
+Five job-search skills, packaged as one plugin for every agent harness. The
 repo root is the plugin root.
 
 **Using the skills** rather than changing them? Read
 [shared/skill-rules.md](shared/skill-rules.md) — the router and
-the rules that hold across all four. The rest of this file is about changing
+the rules that hold across all five. The rest of this file is about changing
 the repo.
 
 ## Structure
@@ -86,7 +86,7 @@ CI on Ubuntu and macOS with Python 3.10 and 3.14. `make check` also runs the
 script and evaluation-harness regressions, the rules sync check, and
 Antigravity/Gemini validators when installed. `make check-install` goes further:
 it exports the repository with `git archive`, installs that with `agy` into a
-throwaway `HOME`, and fails unless all four skills load and the extraction
+throwaway `HOME`, and fails unless all five skills load and the extraction
 helper runs from the installed copy — what someone who clones actually gets,
 rather than whatever is lying in the working tree. Antigravity's CLI is not on a
 public package registry, so unlike the Gemini, Codex and Claude Code jobs it
@@ -125,7 +125,7 @@ are skips.
   what it does and when to use it (that sentence is the whole trigger), plus
   `license` and `metadata.author`/`metadata.version`.
 - **Cross-skill paths** are relative — `../resume-review/references/rubric.md`
-  — and valid because all four skills ship in one plugin. Say "(it ships in
+  — and valid because all five skills ship in one plugin. Say "(it ships in
   this plugin)" where one is used, so a reader of a single copied folder knows
   what is missing.
 - **Never hand-edit a generated rules copy.** The header says which script
@@ -155,6 +155,22 @@ calibration and the grade bands, and `references/report-format.md` holds the
 section order. Nothing else defines them: this repository is the whole
 contract, so a change to either is a change to the review itself and wants a
 behaviour scenario rather than a note about keeping two copies in step.
+
+## The vendor list is observable behaviour only
+
+`skills/ats-tailor/scripts/detect_ats.py` holds the host and path patterns, and
+`references/ats-parsers.md` holds what each family's form and parser do. Both
+are written from the outside: the URL, the form a candidate fills in, the file
+types the upload accepts, what the parser puts back on the screen. Nothing in
+either is a claim about a vendor's internals, and the reference says in its own
+words that the page in front of the candidate overrules it.
+
+So: adding a vendor means adding its host pattern, a test row in
+`AtsDetectionChecks`, and a section or a line in the right family — never a
+guess about its scoring. A pattern is anchored on a label boundary so a
+lookalike host cannot match it; there is a test for that, and it should stay.
+The script never fetches a URL, and `test_a_url_is_never_fetched_and_stdin_works`
+fails if an import that could appears in it.
 
 The review is one in-session pass on purpose. Splitting it across specialist
 sub-agents would buy latency at the cost of the cross-section judgements the

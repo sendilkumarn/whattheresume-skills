@@ -1,0 +1,45 @@
+JORDAN REYES
+jordan.reyes@email.com | (555) 010-2284 | San Jose, CA | linkedin.com/in/jordanreyes
+
+SUMMARY
+Hard-working and detail-oriented software engineer with a passion for technology and
+a proven track record of success. Team player who thinks outside the box and is
+responsible for delivering high-quality solutions in fast-paced environments.
+
+EXPERIENCE
+
+Software Engineer II — Nimbus Logistics, San Jose, CA
+March 2022 - Present
+- Responsible for the backend services team's API development using Node.js
+- Worked on improving performance of the order pipeline
+- Helped migrate legacy services to the cloud
+- Participated in code reviews and agile ceremonies
+- Utilized various technologies to solve complex problems
+
+Software Engineer — Brightline Retail Systems, Fremont, CA
+July 2019 - February 2022
+- Built internal tools for the operations team
+- Assisted senior engineers with database optimization tasks
+- Fixed many bugs in the checkout flow
+- Wrote unit tests to increase coverage
+
+Intern — Brightline Retail Systems
+Summer 2018
+- Shadowed the platform team and helped with documentation
+
+EDUCATION
+B.S. Computer Science, San Jose State University, 2019
+GPA 3.4
+
+SKILLS
+Languages: JavaScript, TypeScript, Python, Java, SQL, HTML, CSS
+Frameworks: Node.js, Express, React, some Django
+Tools: Git, Docker, Jenkins, AWS, Jira, VS Code, Postman, npm, Webpack
+Other: Microsoft Word, Excel, PowerPoint, strong communication skills
+
+PROJECTS
+Personal Portfolio Website - built a website to showcase my work using React
+Weather App - an app that shows the weather
+
+REFERENCES
+Available upon request

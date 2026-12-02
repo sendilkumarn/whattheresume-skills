@@ -105,15 +105,15 @@ check-install:
 		listed=`HOME="$$tmp/home" agy plugin list 2>&1`; \
 		echo "$$listed" | grep -q 'whattheresume' || \
 			{ echo "   the installed plugin is not listed:"; echo "$$listed"; exit 1; }; \
-		echo "$$listed" | grep -q '4 skills' || \
-			{ echo "   expected 4 skills:"; echo "$$listed"; exit 1; }; \
-		for skill in resume-review cover-letter interview-prep linkedin-profile; do \
+		echo "$$listed" | grep -q '5 skills' || \
+			{ echo "   expected 5 skills:"; echo "$$listed"; exit 1; }; \
+		for skill in resume-review ats-tailor cover-letter interview-prep linkedin-profile; do \
 			test -f "$$tmp/home/.gemini/config/plugins/whattheresume/skills/$$skill/SKILL.md" || \
 				{ echo "   missing installed skill: $$skill"; exit 1; }; \
 		done; \
 		python3 -I "$$tmp/home/.gemini/config/plugins/whattheresume/skills/resume-review/scripts/extract_resume.py" \
 			"$(ROOT)/examples/sample-resume.txt" >/dev/null 2>&1 || exit 1; \
-		echo "   agy: 4 skills installed from a clean export and the helper runs"; \
+		echo "   agy: 5 skills installed from a clean export and the helper runs"; \
 	fi
 
 ## check-skill-spec: Gemini CLI's own per-skill validator (advisory)

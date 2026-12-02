@@ -147,6 +147,19 @@ candidate's own summary copied back.}
   `*(note)*`. It is the text the rewrite pass substitutes on, so anything extra
   in it breaks the substitution and the quote check. A quote that takes two
   lines on the page is two `>` lines, still nothing else.
+- **Two `>` lines are one line that wrapped, never two bullets.** Where a
+  finding covers two separate lines of the resume, put a bare `>` line between
+  them so each is its own quote:
+
+  ```
+  > Participated in code reviews and agile ceremonies
+  >
+  > Utilized various technologies to solve complex problems
+  ```
+
+  Run together, they become a line the resume does not contain — the bullet
+  marker between them is missing — so the substitution has no target and the
+  quote check fails on text the candidate can see with their own eyes.
 - A note that belongs with a rewrite goes in its own chunk of the rewrite
   blockquote, separated from the pasteable text by a bare `>` line, so the two
   are never one run:
