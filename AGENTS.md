@@ -178,6 +178,15 @@ strategy section depends on, which need the whole document in one context.
 
 ## Release
 
+The gate is in `CHANGELOG.md`: the behaviour scenarios run on at least two
+models with the dated evidence committed under `releases/`, before a tag. A
+green CI run establishes packaging, never skill quality.
+
+`LISTINGS.md` holds the listing copy and the submission rows, one source for
+every host, so the plugin is not described differently in each. It carries the
+same rule as the harness wiring: do not guess a submission path, verify it in
+the host's own docs.
+
 After publishing or updating `sendilkumarn/whattheresume-skills`, verify each
 documented remote installation from a clean directory. Local marketplace paths
 and `gemini extensions link` work for local development.

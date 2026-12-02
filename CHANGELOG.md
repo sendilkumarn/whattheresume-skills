@@ -10,7 +10,7 @@ have been run on at least two models and the dated evidence is committed under
 
 ## [Unreleased]
 
-## [0.0.1] — unreleased
+## [0.0.1] — 2026-12-02
 
 First release: the five job-search skills, packaged for every harness listed in
 the README's support table.
