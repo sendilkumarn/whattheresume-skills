@@ -185,6 +185,47 @@ class EvalRunnerChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'needs evidence'):
             self.quiet_summary()
 
+    def test_output_inside_the_repository_is_refused(self):
+        # A nested agent writes into its workspace with no sandbox, so a run
+        # staged inside the checkout puts .git within reach of every case.
+        for inside in (runner.ROOT, runner.ROOT / 'eval-results' / 'run',
+                       runner.SKILLS, runner.ROOT / 'skills' / 'deep' / 'run'):
+            with self.subTest(output=inside):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    code = runner.main(['--runner', 'claude', '--model', 'one',
+                                        '--skill', 'cover-letter', '--prepare',
+                                        '--output', str(inside)])
+                self.assertEqual(code, 2)
+        # And nothing was staged on the way to the refusal.
+        self.assertFalse((runner.ROOT / 'eval-results').exists())
+
+    def test_the_default_output_is_outside_the_repository(self):
+        self.assertNotEqual(runner.DEFAULT_OUTPUT_ROOT, runner.ROOT)
+        self.assertNotIn(runner.ROOT, runner.DEFAULT_OUTPUT_ROOT.parents)
+
+    def test_no_allowance_permits_arbitrary_python(self):
+        command = runner.command_for('claude', 'test/model', self.stage())
+        allowed = command[command.index('--allowedTools') + 1].split(',')
+        self.assertNotIn('Bash(python3 -I *)', allowed)
+        self.assertNotIn('Bash', allowed)
+        # Every Bash allowance names one of the skills' own scripts, so there is
+        # no form of `python3 -I -c "..."` the nested agent can reach through it.
+        bash = [entry for entry in allowed if entry.startswith('Bash(')]
+        self.assertTrue(bash)
+        names = {script.name for script in runner.SKILL_SCRIPTS}
+        for entry in bash:
+            self.assertTrue(any(f'/{name}' in entry or f' {name}' in entry
+                                for name in names), entry)
+            self.assertNotIn(' -c', entry)
+        # And each named script exists, or the allowance is a denial in waiting.
+        for script in runner.SKILL_SCRIPTS:
+            self.assertTrue(script.is_file(), script)
+
+    def test_the_prompt_tells_the_model_what_bash_will_run(self):
+        prompt = (self.stage() / 'prompt.txt').read_text()
+        self.assertIn("skills/<skill>/scripts/<script>.py", prompt)
+        self.assertNotIn('Bash runs `python3 -I ...` only', prompt)
+
     def test_models_stop_after_runner_error_without_claiming_other_cases_ran(self):
         with mock.patch.object(runner, 'capture', side_effect=FileNotFoundError('missing CLI')) as capture:
             with contextlib.redirect_stdout(io.StringIO()):

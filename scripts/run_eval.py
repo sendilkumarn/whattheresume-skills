@@ -3,11 +3,14 @@
 
     python3 -I scripts/run_eval.py --list
     python3 -I scripts/run_eval.py --runner claude --model sonnet --model haiku
-    python3 -I scripts/run_eval.py --model sonnet --prepare --output eval-results/trial
-    python3 -I scripts/run_eval.py --summarize eval-results/trial
+    python3 -I scripts/run_eval.py --model sonnet --prepare --output /tmp/trial
+    python3 -I scripts/run_eval.py --summarize /tmp/trial
 
 No SDK or API key is required by this script. Model runs use the CLI's existing
-login and usage allowance. Offline CI validates fixtures and this runner only;
+login and usage allowance. A run is staged outside this repository and an
+--output inside it is refused: each case is an unattended agent session with no
+sandbox, so the checkout is what it would damage. See "What a nested run can
+reach" in EVALUATING.md before running the suite. Offline CI validates fixtures and this runner only;
 it never calls a model. Only committed eval fixtures are staged as inputs.
 
 The model receives the task and the skill, never the expected answer or rubric.
@@ -31,10 +34,22 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / 'skills'
+# Where a run is staged unless --output says otherwise: outside the repository,
+# so nothing a nested agent does can reach the checkout it is evaluating.
+DEFAULT_OUTPUT_ROOT = Path(tempfile.gettempdir()) / 'whattheresume-evals'
+# The only scripts a SKILL.md ever tells the model to run. The nested agent is
+# allowed to run these and nothing else: `Bash(python3 -I *)` would also permit
+# `python3 -I -c "..."`, which is arbitrary code with arbitrary reach.
+SKILL_SCRIPTS = (
+    SKILLS / 'resume-review/scripts/extract_resume.py',
+    SKILLS / 'resume-review/scripts/check_quotes.py',
+    SKILLS / 'ats-tailor/scripts/detect_ats.py',
+)
 
 
 def cases(skill: str | None = None) -> list[dict]:
@@ -114,9 +129,14 @@ def stage(case: dict, model: str, output: Path, runner: str) -> Path:
         "and stop when the skill says to wait for the user.\n"
         "Do not modify the skills tree or access other personal files. "
         "Do not use other agents, fetch web pages or contact external services.\n"
-        "Bash runs `python3 -I ...` only, which is everything the skills need; any "
-        "other shell command is refused. A refusal there does not mean Bash is "
-        "unavailable, so run the skill's own scripts normally.\n"
+        "Bash runs the skills' own scripts only: `python3 -I "
+        "skills/<skill>/scripts/<script>.py <arguments>`, one script per "
+        "command, with no pipe, redirection, `&&`, `;` or `set -o pipefail` — "
+        "a composed command is refused however safe its parts are, because the "
+        "allowance names the script. Read each script's output from the "
+        "transcript instead of writing it to a file. The harness runs the "
+        "quote check itself, so you do not need to pipe one script into "
+        "another. A refusal does not mean Bash is unavailable.\n"
     )
     (directory / 'prompt.txt').write_text(task, encoding='utf-8')
     result = {
@@ -134,12 +154,39 @@ def save(directory: Path, result: dict) -> None:
     (directory / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 
 
+def bash_allowances(workspace: Path) -> tuple[str, ...]:
+    """One allowance per skill script, in each form the model may type it.
+
+    `Bash(python3 -I *)` reads like a restriction and is not one: the wildcard
+    covers `-c`, so it permits arbitrary code with the whole filesystem in
+    reach. Naming each script instead keeps the skills' real workflow — the
+    model running the extractor itself — while leaving no path to `-c`.
+
+    Three forms per script, because a SKILL.md resolves its scripts against its
+    own location and the workspace reaches them through a symlink: the path
+    relative to the workspace, the same path made absolute, and the canonical
+    one in the checkout. An allowance the model cannot match is a denial that
+    looks like a skill failure.
+
+    This is defence in depth, not a sandbox. A shell is still a shell; for real
+    isolation run the suite in a container or a VM.
+    """
+    allowances = []
+    for script in SKILL_SCRIPTS:
+        relative = script.relative_to(ROOT)
+        for form in (relative, workspace / relative, script):
+            allowances.append(f'Bash(python3 -I {form}*)')
+    return tuple(allowances)
+
+
 def command_for(runner: str, model: str, directory: Path) -> list[str]:
     if runner == 'claude':
         return ['claude', '--print', '--model', model, '--output-format', 'json',
                 '--no-session-persistence', '--strict-mcp-config',
                 '--tools', 'Read,Write,Edit,Bash', '--permission-mode', 'dontAsk',
-                '--allowedTools', 'Read,Write,Edit,Bash(python3 -I *)', '--',
+                '--allowedTools',
+                ','.join(('Read', 'Write', 'Edit',
+                          *bash_allowances(directory / 'workspace'))), '--',
                 (directory / 'prompt.txt').read_text(encoding='utf-8')]
     if runner == 'gemini':
         return ['gemini', '--model', model, '--output-format', 'json',
@@ -364,9 +411,18 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if not args.model or len(args.model) != len(set(args.model)) or args.timeout <= 0:
             raise ValueError('Provide distinct --model names and a positive --timeout')
-        output = (args.output or ROOT / 'eval-results' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')).resolve()
-        if output == SKILLS or SKILLS in output.parents:
-            raise ValueError('Evaluation output must be outside the shipped skills tree')
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        output = (args.output or DEFAULT_OUTPUT_ROOT / stamp).resolve()
+        # A run writes into its workspace and a nested agent is not contained by
+        # the prompt that asks it to stay there. Keeping the whole run outside the
+        # checkout is what bounds the damage a single case can do; `skills/` alone
+        # was never the part worth protecting most — `.git` is.
+        if output == ROOT or ROOT in output.parents:
+            raise ValueError(
+                'Evaluation output must be outside the repository, not '
+                f'{output}: a nested agent writes there with no sandbox, and '
+                'the checkout is what it would damage. Omit --output to use '
+                f'{DEFAULT_OUTPUT_ROOT}, or pass a path of your own.')
         staged = [(case, stage(case, model, output, args.runner)) for model in args.model for case in selected]
         if args.prepare:
             print(f'Prepared {len(staged)} isolated workspaces in {output}')
